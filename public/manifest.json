@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "Svirka — Bukiranje izvođača",
+  "short_name": "Svirka",
+  "description": "Pronađi i bukiraj bendove, DJ-eve i akustične izvođače za lokale i privatne proslave.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#070A10",
+  "theme_color": "#070A10",
+  "categories": ["music", "entertainment", "events"],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

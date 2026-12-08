@@ -1,0 +1,21 @@
+# PRD: Svirka — Platforma za bukiranje klupskih izvođača (MVP)
+
+- **Koncept:** Mobile-first web aplikacija (PWA) za direktno povezivanje klupskih izvođača i ugostitelja na Balkanu. Guest Mode omogućava pregled profila, videa i kalendara bez registracije.
+- **Tech Stack:** React, TypeScript, Vite, Tailwind CSS, Lucide React, Supabase (`@supabase/supabase-js`).
+- **Dizajn Sistem (Nightlife Dark Mode):**
+  - Pozadina `#0B0D12` (primarna) i `#131620` (kartice)
+  - Glassmorphism: `bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl`
+  - Akcenti: `#7C3AED` (primarna akcija), `#10B981` (Slobodan), `#EF4444` (Zauzet / SOS), `#F59E0B` (U pregovorima)
+  - Mobile-first kontejner (`max-w-[480px] mx-auto min-h-screen pb-20`) sa fiksnim Bottom Navigation Bar-om (3 taba).
+- **Tabele u Supabase bazi:**
+  - `profiles`: `id`, `role` ('performer' | 'venue'), `full_name`, `city`, `phone_whatsapp`, `avatar_url`, `is_pro`, `last_active_at`, `created_at`
+  - `performer_details`: `performer_id`, `bio`, `genres` (text[]), `lineup_type` ('solo' | 'duo' | 'band' | 'dj'), `has_own_sound` (boolean), `starting_price` (int), `cover_video_url`, `gallery_urls` (text[]), `instagram_handle`
+  - `calendar_blocks`: `id`, `performer_id`, `event_date` (date), `status` ('booked' | 'pending'), `venue_name`, `booking_id`
+  - `bookings`: `id`, `venue_id`, `performer_id`, `event_date`, `start_time`, `location_city`, `venue_name_snapshot`, `message`, `offered_price`, `status` ('pending' | 'accepted' | 'declined' | 'cancelled'), `created_at`
+  - `emergency_gigs`: `id`, `venue_id`, `city`, `event_date`, `genres_needed` (text[]), `budget` (int), `notes`, `is_active` (boolean), `created_at`
+  - Storage bucket: `performer-media` (public)
+- **Faze:**
+  - **Faza 1:** Supabase klijent, TypeScript tipovi, Auth kontekst, Prijava/Registracija i Onboarding izbor uloge.
+  - **Faza 2:** Discovery ekran (filteri grad/datum/žanr, SOS baner, 4:5 video kartice izvođača sa mock podacima kad je baza prazna) i Artist EPK profil (`/performer/:id`) sa kalendarom.
+  - **Faza 3:** Performer Dashboard (1-tap kalendar za blokiranje datuma, uređivanje profila i upload videa u `performer-media`).
+  - **Faza 4:** Booking Bottom Sheet za slanje upita, prihvatanje/odbijanje upita sa WhatsApp/Viber linkom i SOS oglasi (`emergency_gigs`) sa Realtime pretplatom.
