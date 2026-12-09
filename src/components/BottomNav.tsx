@@ -47,7 +47,7 @@ export function DesktopHeader({
               className="flex items-center gap-1.5 transition hover:opacity-90"
             >
               <img src="/logo.svg" alt="" aria-hidden="true" className="h-8 w-8 object-contain" />
-              <span className="bg-[linear-gradient(180deg,#FF6B00_0%,#FF9A3C_38%,#38BDF8_65%,#0088FF_100%)] bg-clip-text text-lg font-extrabold uppercase leading-none tracking-wider text-transparent">
+              <span className="bg-gradient-to-b from-white via-slate-100 to-slate-300 bg-clip-text text-lg font-extrabold uppercase leading-none tracking-wider text-transparent">
                 VIRKA
               </span>
             </motion.button>
@@ -65,7 +65,7 @@ export function DesktopHeader({
             className="flex items-center gap-1.5 text-left transition hover:opacity-90"
           >
             <img src="/logo.svg" alt="" aria-hidden="true" className="h-8 w-8 object-contain" />
-            <span className="bg-[linear-gradient(180deg,#FF6B00_0%,#FF9A3C_38%,#38BDF8_65%,#0088FF_100%)] bg-clip-text text-xl font-extrabold uppercase leading-none tracking-wider text-transparent">
+            <span className="bg-gradient-to-b from-white via-slate-100 to-slate-300 bg-clip-text text-xl font-extrabold uppercase leading-none tracking-wider text-transparent">
               VIRKA
             </span>
           </motion.button>

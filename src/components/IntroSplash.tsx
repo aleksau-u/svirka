@@ -126,7 +126,7 @@ export default function IntroSplash() {
                         duration: 0.26,
                         ease: 'easeOut',
                       }}
-                      className="inline-block bg-[linear-gradient(180deg,#FF6B00_0%,#FF9A3C_38%,#38BDF8_65%,#0088FF_100%)] bg-clip-text text-transparent will-change-transform"
+                      className="inline-block bg-gradient-to-b from-white via-slate-100 to-slate-300 bg-clip-text text-transparent will-change-transform"
                     >
                       {letter}
                     </motion.span>

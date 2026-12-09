@@ -68,7 +68,7 @@ export default function AuthModal({ onContinueAsGuest }: AuthModalProps) {
           className="mb-2 inline-flex items-center justify-center gap-1.5 drop-shadow-[0_0_24px_rgba(34,211,238,0.22)]"
         >
           <img src="/logo.svg" alt="" aria-hidden="true" className="h-11 w-11 object-contain" />
-          <h1 className="bg-[linear-gradient(180deg,#FF6B00_0%,#FF9A3C_38%,#38BDF8_65%,#0088FF_100%)] bg-clip-text text-3xl font-extrabold uppercase leading-none tracking-wider text-transparent">
+          <h1 className="bg-gradient-to-b from-white via-slate-100 to-slate-300 bg-clip-text text-3xl font-extrabold uppercase leading-none tracking-wider text-transparent">
             VIRKA
           </h1>
         </div>
