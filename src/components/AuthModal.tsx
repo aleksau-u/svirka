@@ -65,11 +65,11 @@ export default function AuthModal({ onContinueAsGuest }: AuthModalProps) {
       <div className="mb-8 text-center">
         <div
           aria-label="Svirka"
-          className="mb-2 inline-flex items-center justify-center gap-1.5 drop-shadow-[0_0_24px_rgba(34,211,238,0.22)]"
+          className="mb-2 inline-flex items-center justify-center gap-1 drop-shadow-[0_0_24px_rgba(34,211,238,0.22)]"
         >
           <img src="/logo.svg" alt="" aria-hidden="true" className="h-11 w-11 object-contain" />
-          <h1 className="bg-gradient-to-b from-white via-slate-100 to-slate-300 bg-clip-text text-3xl font-extrabold uppercase leading-none tracking-wider text-transparent">
-            VIRKA
+          <h1 className="-mt-1 pr-1 font-['Pacifico',cursive] text-4xl font-normal leading-none tracking-normal text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.4)]">
+            virka
           </h1>
         </div>
         <p className="mt-2 text-sm text-white/60">

@@ -2,9 +2,8 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 
 const INTRO_STORAGE_KEY = 'svirka:introSeen'
-// 1.8s aktivna animacija + 0.4s glatki izlazak = 2.2s ukupno
+// 0.0-0.5s logo spin, 0.5-1.1s ispisivanje "virka", 1.1-1.8s pauza (~0.7s), 1.8-2.2s izlaz
 const INTRO_DURATION_MS = 1800
-const WORDMARK_LETTERS = ['V', 'I', 'R', 'K', 'A'] as const
 
 function shouldShowIntro(): boolean {
   if (typeof window === 'undefined') return false
@@ -49,7 +48,7 @@ export default function IntroSplash() {
           }}
           className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-[#070A10] px-6 select-none"
         >
-          {/* Kružni cijan + zlatno-narandžasti glow (0.0s - 1.8s) */}
+          {/* Kružni cijan + zlatno-narandžasti glow iza logotipa */}
           <motion.div
             initial={{ opacity: 0, scale: 0.45 }}
             animate={{
@@ -64,23 +63,23 @@ export default function IntroSplash() {
             className="pointer-events-none absolute h-80 w-80 rounded-full bg-[radial-gradient(circle_at_30%_35%,rgba(34,211,238,0.34),transparent_56%),radial-gradient(circle_at_70%_65%,rgba(251,146,60,0.34),transparent_58%)] blur-3xl"
           />
 
-          {/* Blagi pulsirajući talas sjaja u pauzi za čitanje (1.1s - 1.8s) */}
+          {/* Blagi pulsirajući sjaj u pauzi za čitanje (1.1s - 1.8s) */}
           <motion.div
             initial={{ opacity: 0, scale: 0.75 }}
-            animate={{ opacity: [0, 0.65, 0.25, 0.45], scale: [0.75, 1.18, 1.08, 1.14] }}
+            animate={{ opacity: [0, 0.6, 0.25, 0.42], scale: [0.75, 1.18, 1.08, 1.14] }}
             transition={{ delay: 1.05, duration: 0.75, ease: 'easeInOut' }}
-            className="pointer-events-none absolute h-28 w-80 rounded-full bg-gradient-to-r from-cyan-400/35 via-sky-300/25 to-amber-400/35 blur-2xl"
+            className="pointer-events-none absolute h-28 w-80 rounded-full bg-gradient-to-r from-cyan-400/35 via-sky-300/20 to-amber-400/35 blur-2xl"
           />
 
           <div className="relative flex flex-col items-center">
-            {/* Spojeni [Logo S] + VIRKA znak — isti gradijent i font kao u Headeru */}
+            {/* Spojeni [S] virka znak */}
             <motion.div
               animate={{
                 filter: [
                   'drop-shadow(0 0 18px rgba(34,211,238,0.24))',
                   'drop-shadow(0 0 26px rgba(251,191,36,0.38))',
-                  'drop-shadow(0 0 32px rgba(34,211,238,0.44))',
-                  'drop-shadow(0 0 22px rgba(251,191,36,0.3))',
+                  'drop-shadow(0 0 32px rgba(34,211,238,0.42))',
+                  'drop-shadow(0 0 22px rgba(251,191,36,0.28))',
                 ],
               }}
               transition={{ duration: 1.75, times: [0, 0.3, 0.68, 1], ease: 'easeInOut' }}
@@ -100,47 +99,41 @@ export default function IntroSplash() {
                 <img
                   src="/logo.svg"
                   alt=""
-                  className="h-12 w-12 object-contain sm:h-14 sm:w-14"
+                  className="h-14 w-14 object-contain sm:h-16 sm:w-16"
                 />
               </motion.div>
 
-              {/* 0.5s - 1.1s: Logo glatko klizi ulijevo dok izlaze slova V - I - R - K - A */}
+              {/* 0.5s - 1.1s: Riječ "virka" se tečno ispisuje s lijeva nadesno (clipPath) */}
               <motion.div
                 initial={{ width: 0, marginLeft: 0 }}
-                animate={{ width: 'auto', marginLeft: 6 }}
+                animate={{ width: 'auto', marginLeft: 4 }}
                 transition={{
                   delay: 0.5,
-                  duration: 0.44,
+                  duration: 0.46,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="relative z-10 flex items-center overflow-hidden py-1 pr-1"
+                className="relative z-10 flex items-center overflow-hidden"
               >
-                <div className="flex items-center text-[2.35rem] font-extrabold uppercase leading-none tracking-wider sm:text-[2.85rem]">
-                  {WORDMARK_LETTERS.map((letter, idx) => (
-                    <motion.span
-                      key={letter}
-                      initial={{ opacity: 0, x: -20, filter: 'blur(8px)' }}
-                      animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
-                      transition={{
-                        delay: 0.55 + idx * 0.08,
-                        duration: 0.26,
-                        ease: 'easeOut',
-                      }}
-                      className="inline-block bg-gradient-to-b from-white via-slate-100 to-slate-300 bg-clip-text text-transparent will-change-transform"
-                    >
-                      {letter}
-                    </motion.span>
-                  ))}
-                </div>
+                <motion.span
+                  initial={{ clipPath: 'inset(0 100% 0 0)', opacity: 0.85 }}
+                  animate={{ clipPath: 'inset(0 0% 0 0)', opacity: 1 }}
+                  transition={{
+                    clipPath: { delay: 0.52, duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+                    opacity: { delay: 0.52, duration: 0.2, ease: 'easeOut' },
+                  }}
+                  className="-mt-1 inline-block whitespace-nowrap py-2 pr-2 font-['Pacifico',cursive] text-[2.85rem] font-normal leading-none tracking-normal text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] sm:text-[3.35rem]"
+                >
+                  virka
+                </motion.span>
               </motion.div>
             </motion.div>
 
-            {/* 1.0s - 1.8s: Linija koja se širi + čitljiv podnaslov u pauzi za čitanje */}
+            {/* Linija koja se širi + čitljiv podnaslov u pauzi za čitanje (~0.7s) */}
             <motion.span
               initial={{ scaleX: 0, opacity: 0 }}
               animate={{ scaleX: 1, opacity: 1 }}
-              transition={{ delay: 1.0, duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-4 h-[2px] w-48 origin-center rounded-full bg-[linear-gradient(90deg,#00A8FF_0%,#00C2FF_38%,#FF7A00_52%,#FF5500_100%)] shadow-[0_0_12px_rgba(0,194,255,0.4)]"
+              transition={{ delay: 1.02, duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-2 h-[2px] w-48 origin-center rounded-full bg-[linear-gradient(90deg,#00A8FF_0%,#00C2FF_38%,#FF7A00_52%,#FF5500_100%)] shadow-[0_0_12px_rgba(0,194,255,0.4)]"
             />
             <motion.p
               initial={{ opacity: 0, y: 8 }}

@@ -44,11 +44,11 @@ export function DesktopHeader({
               whileTap={{ scale: 0.97 }}
               onClick={() => onSelect('explore')}
               aria-label="Svirka — Početna"
-              className="flex items-center gap-1.5 transition hover:opacity-90"
+              className="flex items-center gap-1 transition hover:opacity-90"
             >
               <img src="/logo.svg" alt="" aria-hidden="true" className="h-8 w-8 object-contain" />
-              <span className="bg-gradient-to-b from-white via-slate-100 to-slate-300 bg-clip-text text-lg font-extrabold uppercase leading-none tracking-wider text-transparent">
-                VIRKA
+              <span className="-mt-0.5 pr-1 font-['Pacifico',cursive] text-2xl font-normal leading-none tracking-normal text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.4)]">
+                virka
               </span>
             </motion.button>
           </div>
@@ -62,11 +62,11 @@ export function DesktopHeader({
             whileTap={{ scale: 0.97 }}
             onClick={() => onSelect('explore')}
             aria-label="Svirka — Početna"
-            className="flex items-center gap-1.5 text-left transition hover:opacity-90"
+            className="flex items-center gap-1 text-left transition hover:opacity-90"
           >
             <img src="/logo.svg" alt="" aria-hidden="true" className="h-8 w-8 object-contain" />
-            <span className="bg-gradient-to-b from-white via-slate-100 to-slate-300 bg-clip-text text-xl font-extrabold uppercase leading-none tracking-wider text-transparent">
-              VIRKA
+            <span className="-mt-0.5 pr-1 font-['Pacifico',cursive] text-[26px] font-normal leading-none tracking-normal text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.4)]">
+              virka
             </span>
           </motion.button>
 
