@@ -126,11 +126,7 @@ export default function IntroSplash() {
                         duration: 0.26,
                         ease: 'easeOut',
                       }}
-                      style={{
-                        backgroundSize: '500% 100%',
-                        backgroundPosition: `${idx * 25}% 0%`,
-                      }}
-                      className="inline-block bg-[linear-gradient(90deg,#00A8FF_0%,#00C2FF_38%,#FF7A00_52%,#FF5500_100%)] bg-clip-text text-transparent will-change-transform"
+                      className="inline-block bg-[linear-gradient(180deg,#FF6B00_0%,#FF9A3C_38%,#38BDF8_65%,#0088FF_100%)] bg-clip-text text-transparent will-change-transform"
                     >
                       {letter}
                     </motion.span>
