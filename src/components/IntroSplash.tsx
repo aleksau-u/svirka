@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
+import BrandMark from './BrandMark'
 
 const INTRO_STORAGE_KEY = 'svirka:introSeen'
 // 0.0-0.5s logo spin, 0.5-1.1s ispisivanje "virka", 1.1-1.8s pauza (~0.7s), 1.8-2.2s izlaz
@@ -85,7 +86,7 @@ export default function IntroSplash() {
               transition={{ duration: 1.75, times: [0, 0.3, 0.68, 1], ease: 'easeInOut' }}
               className="relative flex items-center justify-center"
             >
-              {/* 0.0s - 0.5s: Logo "S" u centru uz 360° rotaciju i scale-up */}
+              {/* 0.0s - 0.5s: Meka BrandMark "S" ikona u centru uz 360° rotaciju i scale-up */}
               <motion.div
                 initial={{ opacity: 0, scale: 0.45, rotate: -360 }}
                 animate={{ opacity: 1, scale: 1, rotate: 0 }}
@@ -96,10 +97,10 @@ export default function IntroSplash() {
                 }}
                 className="relative z-20 shrink-0"
               >
-                <img
-                  src="/logo.svg"
-                  alt=""
-                  className="h-14 w-14 object-contain sm:h-16 sm:w-16"
+                <BrandMark
+                  showGlow
+                  className="h-14 w-14 sm:h-16 sm:w-16"
+                  glowClassName="-inset-2 opacity-30 blur-lg"
                 />
               </motion.div>
 
@@ -121,7 +122,7 @@ export default function IntroSplash() {
                     clipPath: { delay: 0.52, duration: 0.6, ease: [0.22, 1, 0.36, 1] },
                     opacity: { delay: 0.52, duration: 0.2, ease: 'easeOut' },
                   }}
-                  className="-mt-1 inline-block whitespace-nowrap py-2 pr-2 font-['Pacifico',cursive] text-[2.85rem] font-normal leading-none tracking-normal text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] sm:text-[3.35rem]"
+                  className="-mt-1 inline-block whitespace-nowrap py-2 pr-2 font-['Pacifico',cursive] text-[2.85rem] font-normal leading-none tracking-normal bg-[linear-gradient(135deg,#EA580C_0%,#F97316_28%,#94A3B8_50%,#0284C7_72%,#38BDF8_100%)] bg-clip-text text-transparent sm:text-[3.35rem]"
                 >
                   virka
                 </motion.span>
@@ -133,7 +134,7 @@ export default function IntroSplash() {
               initial={{ scaleX: 0, opacity: 0 }}
               animate={{ scaleX: 1, opacity: 1 }}
               transition={{ delay: 1.02, duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-2 h-[2px] w-48 origin-center rounded-full bg-[linear-gradient(90deg,#00A8FF_0%,#00C2FF_38%,#FF7A00_52%,#FF5500_100%)] shadow-[0_0_12px_rgba(0,194,255,0.4)]"
+              className="mt-2 h-[2px] w-48 origin-center rounded-full bg-[linear-gradient(90deg,#FB923C_0%,#FED7AA_48%,#38BDF8_100%)] shadow-[0_0_12px_rgba(125,211,252,0.35)]"
             />
             <motion.p
               initial={{ opacity: 0, y: 8 }}

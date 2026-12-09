@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { motion } from 'motion/react'
 import { Loader2, Lock, Mail } from 'lucide-react'
+import BrandMark from './BrandMark'
 import { useAuth } from '../context/AuthContext'
 
 interface AuthModalProps {
@@ -65,10 +66,10 @@ export default function AuthModal({ onContinueAsGuest }: AuthModalProps) {
       <div className="mb-8 text-center">
         <div
           aria-label="Svirka"
-          className="mb-2 inline-flex items-center justify-center gap-1 drop-shadow-[0_0_24px_rgba(34,211,238,0.22)]"
+          className="mb-2 inline-flex items-center justify-center gap-1"
         >
-          <img src="/logo.svg" alt="" aria-hidden="true" className="h-11 w-11 object-contain" />
-          <h1 className="-mt-1 pr-1 font-['Pacifico',cursive] text-4xl font-normal leading-none tracking-normal text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.4)]">
+          <BrandMark tone="rich" className="h-11 w-11" />
+          <h1 className="-mt-1 pr-1 font-['Pacifico',cursive] text-4xl font-normal leading-none tracking-normal bg-[linear-gradient(135deg,#EA580C_0%,#F97316_28%,#94A3B8_50%,#0284C7_72%,#38BDF8_100%)] bg-clip-text text-transparent">
             virka
           </h1>
         </div>

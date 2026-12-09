@@ -1,5 +1,6 @@
 import { Compass, MessageSquare, User } from 'lucide-react'
 import { motion } from 'motion/react'
+import BrandMark from './BrandMark'
 import type { Route } from '../lib/router'
 
 type TabId = 'explore' | 'inquiries' | 'profile'
@@ -46,8 +47,8 @@ export function DesktopHeader({
               aria-label="Svirka — Početna"
               className="flex items-center gap-1 transition hover:opacity-90"
             >
-              <img src="/logo.svg" alt="" aria-hidden="true" className="h-8 w-8 object-contain" />
-              <span className="-mt-0.5 pr-1 font-['Pacifico',cursive] text-2xl font-normal leading-none tracking-normal text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.4)]">
+              <BrandMark tone="rich" className="h-8 w-8" />
+              <span className="-mt-0.5 pr-1 font-['Pacifico',cursive] text-2xl font-normal leading-none tracking-normal bg-[linear-gradient(135deg,#EA580C_0%,#F97316_28%,#94A3B8_50%,#0284C7_72%,#38BDF8_100%)] bg-clip-text text-transparent">
                 virka
               </span>
             </motion.button>
@@ -64,8 +65,8 @@ export function DesktopHeader({
             aria-label="Svirka — Početna"
             className="flex items-center gap-1 text-left transition hover:opacity-90"
           >
-            <img src="/logo.svg" alt="" aria-hidden="true" className="h-8 w-8 object-contain" />
-            <span className="-mt-0.5 pr-1 font-['Pacifico',cursive] text-[26px] font-normal leading-none tracking-normal text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.4)]">
+            <BrandMark tone="rich" className="h-8 w-8" />
+            <span className="-mt-0.5 pr-1 font-['Pacifico',cursive] text-[26px] font-normal leading-none tracking-normal bg-[linear-gradient(135deg,#EA580C_0%,#F97316_28%,#94A3B8_50%,#0284C7_72%,#38BDF8_100%)] bg-clip-text text-transparent">
               virka
             </span>
           </motion.button>
