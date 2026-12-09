@@ -130,7 +130,7 @@ export default function IntroSplash() {
                         backgroundSize: '500% 100%',
                         backgroundPosition: `${idx * 25}% 0%`,
                       }}
-                      className="inline-block bg-gradient-to-r from-cyan-400 via-sky-300 to-amber-400 bg-clip-text text-transparent will-change-transform"
+                      className="inline-block bg-[linear-gradient(90deg,#00A8FF_0%,#00C2FF_38%,#FF7A00_52%,#FF5500_100%)] bg-clip-text text-transparent will-change-transform"
                     >
                       {letter}
                     </motion.span>
@@ -144,7 +144,7 @@ export default function IntroSplash() {
               initial={{ scaleX: 0, opacity: 0 }}
               animate={{ scaleX: 1, opacity: 1 }}
               transition={{ delay: 1.0, duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-4 h-[2px] w-48 origin-center rounded-full bg-gradient-to-r from-cyan-400 via-sky-300 to-amber-400 shadow-[0_0_12px_rgba(34,211,238,0.4)]"
+              className="mt-4 h-[2px] w-48 origin-center rounded-full bg-[linear-gradient(90deg,#00A8FF_0%,#00C2FF_38%,#FF7A00_52%,#FF5500_100%)] shadow-[0_0_12px_rgba(0,194,255,0.4)]"
             />
             <motion.p
               initial={{ opacity: 0, y: 8 }}
