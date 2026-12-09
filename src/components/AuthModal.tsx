@@ -63,12 +63,15 @@ export default function AuthModal({ onContinueAsGuest }: AuthModalProps) {
   return (
     <div className="flex min-h-screen flex-col justify-center px-6 py-10">
       <div className="mb-8 text-center">
-        <img
-          src="/logo.svg"
-          alt="Svirka"
-          className="mx-auto mb-3 h-16 w-16 object-contain drop-shadow-[0_0_24px_rgba(34,211,238,0.22)]"
-        />
-        <h1 className="text-2xl font-extrabold tracking-[0.18em]">SVIRKA</h1>
+        <div
+          aria-label="Svirka"
+          className="mb-2 inline-flex items-center justify-center gap-1.5 drop-shadow-[0_0_24px_rgba(34,211,238,0.22)]"
+        >
+          <img src="/logo.svg" alt="" aria-hidden="true" className="h-11 w-11 object-contain" />
+          <h1 className="bg-gradient-to-r from-cyan-400 via-sky-300 to-amber-400 bg-clip-text text-3xl font-extrabold uppercase leading-none tracking-wider text-transparent">
+            VIRKA
+          </h1>
+        </div>
         <p className="mt-2 text-sm text-white/60">
           Bukiraj klupske izvođače direktno, bez posrednika.
         </p>

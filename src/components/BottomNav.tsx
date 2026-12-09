@@ -43,10 +43,13 @@ export function DesktopHeader({
               type="button"
               whileTap={{ scale: 0.97 }}
               onClick={() => onSelect('explore')}
-              className="flex items-center gap-2 transition hover:opacity-90"
+              aria-label="Svirka — Početna"
+              className="flex items-center gap-1.5 transition hover:opacity-90"
             >
-              <img src="/logo.svg" alt="Svirka" className="h-8 w-8 object-contain" />
-              <span className="text-base font-extrabold tracking-[0.16em] text-white">SVIRKA</span>
+              <img src="/logo.svg" alt="" aria-hidden="true" className="h-8 w-8 object-contain" />
+              <span className="bg-gradient-to-r from-cyan-400 via-sky-300 to-amber-400 bg-clip-text text-lg font-extrabold uppercase leading-none tracking-wider text-transparent">
+                VIRKA
+              </span>
             </motion.button>
           </div>
         </header>
@@ -58,10 +61,13 @@ export function DesktopHeader({
             type="button"
             whileTap={{ scale: 0.97 }}
             onClick={() => onSelect('explore')}
-            className="flex items-center gap-2.5 text-left transition hover:opacity-90"
+            aria-label="Svirka — Početna"
+            className="flex items-center gap-1.5 text-left transition hover:opacity-90"
           >
-            <img src="/logo.svg" alt="Svirka" className="h-8 w-8 object-contain" />
-            <span className="text-lg font-extrabold tracking-[0.14em] text-white">SVIRKA</span>
+            <img src="/logo.svg" alt="" aria-hidden="true" className="h-8 w-8 object-contain" />
+            <span className="bg-gradient-to-r from-cyan-400 via-sky-300 to-amber-400 bg-clip-text text-xl font-extrabold uppercase leading-none tracking-wider text-transparent">
+              VIRKA
+            </span>
           </motion.button>
 
         <nav aria-label="Glavna navigacija" className="flex items-center gap-1.5">
