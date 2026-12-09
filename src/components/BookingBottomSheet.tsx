@@ -10,15 +10,22 @@ import {
   Clock,
   Loader2,
   MapPin,
+  MessageCircle,
   MessageSquare,
   Package,
   PartyPopper,
+  Phone,
   Send,
   X,
 } from 'lucide-react'
 import AnimatedCheckmark from './AnimatedCheckmark'
 import { supabase } from '../lib/supabase'
 import { formatDateLong } from '../lib/dates'
+import {
+  buildBookingReminderMessage,
+  buildViberUrl,
+  buildWhatsAppUrl,
+} from '../lib/messaging'
 import type { PerformerView } from '../lib/performers'
 import type {
   CalendarBlock,
@@ -119,6 +126,17 @@ export default function BookingBottomSheet({
       : checkedDate === eventDate
         ? liveDateStatus
         : null
+
+  const appInquiriesUrl =
+    typeof window !== 'undefined' ? `${window.location.origin}/#/inquiries` : 'https://svirka.app/#/inquiries'
+  const reminderMessage = buildBookingReminderMessage({
+    performerName: performer.fullName,
+    dateLabel: formatDateLong(eventDate),
+    city: locationCity.trim() || performer.city,
+    appUrl: appInquiriesUrl,
+  })
+  const whatsappReminderUrl = buildWhatsAppUrl(performer.phoneWhatsapp, reminderMessage)
+  const viberReminderUrl = buildViberUrl(performer.phoneWhatsapp)
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault()
@@ -294,6 +312,31 @@ export default function BookingBottomSheet({
               >
                 Pogledaj moje upite
               </motion.button>
+
+              {whatsappReminderUrl && (
+                <div className="flex items-center gap-2">
+                  <a
+                    href={whatsappReminderUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#25D366]/40 bg-[#25D366]/15 py-3 text-sm font-semibold text-[#4ADE80] transition hover:bg-[#25D366]/25 active:scale-[0.98]"
+                  >
+                    <MessageCircle className="h-4 w-4 shrink-0" />
+                    Pošalji podsjetnik na WhatsApp
+                  </a>
+                  {viberReminderUrl && (
+                    <a
+                      href={viberReminderUrl}
+                      aria-label="Pošalji podsjetnik na Viber"
+                      title="Viber"
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#7360F2]/45 bg-[#7360F2]/20 text-[#A78BFA] transition hover:bg-[#7360F2]/35 active:scale-95"
+                    >
+                      <Phone className="h-4 w-4" />
+                    </a>
+                  )}
+                </div>
+              )}
+
               <button
                 type="button"
                 onClick={onClose}

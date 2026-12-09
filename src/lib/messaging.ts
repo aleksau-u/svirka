@@ -57,6 +57,15 @@ export function buildBookingConfirmMessage(params: {
   return `${greet} Hvala na prihvatanju upita za svirku ${eventContext} dana ${params.dateLabel}${timePart} preko Svirka aplikacije. Javljam se da potvrdimo detalje!`
 }
 
+export function buildBookingReminderMessage(params: {
+  performerName: string
+  dateLabel: string
+  city: string
+  appUrl: string
+}): string {
+  return `Zdravo ${params.performerName}, poslao sam ti upit za svirku preko aplikacije Svirka za datum ${params.dateLabel} u gradu ${params.city}. Pogledaj detalje na: ${params.appUrl}`
+}
+
 export function buildSosReplyMessage(params: {
   venueName?: string
   city: string

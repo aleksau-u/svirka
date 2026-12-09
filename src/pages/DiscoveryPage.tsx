@@ -54,7 +54,7 @@ const LIST_STAGGER_VARIANTS = {
   },
 }
 
-type HomeRoleMode = 'organizer' | 'performer'
+export type HomeRoleMode = 'organizer' | 'performer'
 type QuickChipId = 'all' | 'weekend' | 'band' | 'solo_duo' | 'dj' | 'own_sound'
 type ViewMode = 'list' | 'map'
 
@@ -115,13 +115,22 @@ function matchesEventCategory(p: PerformerView, category: EventCategory): boolea
 }
 
 interface DiscoveryPageProps {
+  homeRole?: HomeRoleMode
+  onHomeRoleChange?: (role: HomeRoleMode) => void
   onOpenPerformer: (id: string) => void
   onRequireAuth: () => void
 }
 
-export default function DiscoveryPage({ onOpenPerformer, onRequireAuth }: DiscoveryPageProps) {
+export default function DiscoveryPage({
+  homeRole: controlledHomeRole,
+  onHomeRoleChange,
+  onOpenPerformer,
+  onRequireAuth,
+}: DiscoveryPageProps) {
   const { favoriteSet, count: favoritesCount, isFavorite, toggleFavorite } = useFavorites()
-  const [homeRole, setHomeRole] = useState<HomeRoleMode>('organizer')
+  const [internalHomeRole, setInternalHomeRole] = useState<HomeRoleMode>('organizer')
+  const homeRole = controlledHomeRole ?? internalHomeRole
+  const setHomeRole = onHomeRoleChange ?? setInternalHomeRole
 
   const [searchQuery, setSearchQuery] = useState('')
   const [city, setCity] = useState(ALL_CITIES_OPTION)
@@ -446,7 +455,11 @@ export default function DiscoveryPage({ onOpenPerformer, onRequireAuth }: Discov
                   <motion.span
                     layoutId="home-role-mode-pill"
                     transition={SPRING_TRANSITION}
-                    className="absolute inset-0 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-600 shadow-lg shadow-cyan-500/20"
+                    className={`absolute inset-0 rounded-xl shadow-lg ${
+                      id === 'performer'
+                        ? 'bg-gradient-to-r from-amber-400 to-orange-500 shadow-amber-500/20'
+                        : 'bg-gradient-to-r from-cyan-400 to-blue-600 shadow-cyan-500/20'
+                    }`}
                   />
                 )}
                 <Icon className="relative z-10 h-4 w-4 shrink-0" />

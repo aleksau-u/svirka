@@ -37,6 +37,7 @@ export interface PerformerView {
   fullName: string
   city: string
   avatarUrl: string | null
+  phoneWhatsapp: string | null
   bio: string | null
   repertoire: string | null
   genres: string[]
@@ -121,6 +122,7 @@ function toView(
     fullName: profile.full_name,
     city: profile.city,
     avatarUrl: profile.avatar_url,
+    phoneWhatsapp: profile.phone_whatsapp ?? null,
     bio: details?.bio ?? null,
     repertoire: details?.repertoire ?? null,
     genres: details?.genres ?? [],

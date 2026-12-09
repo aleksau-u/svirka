@@ -225,7 +225,7 @@ function PerformerDashboard({
       <div className="rounded-2xl border border-white/[0.08] bg-[#0F141F]/90 p-4 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] backdrop-blur-xl">
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-cyan-400 to-blue-600 text-slate-950 shadow-lg shadow-cyan-500/20">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 shadow-lg shadow-amber-500/20">
               <Mic2 className="h-6 w-6" />
             </span>
             <div className="min-w-0">
@@ -241,7 +241,7 @@ function PerformerDashboard({
             onClick={() => void onSignOut()}
             aria-label="Odjavi se"
             title="Odjavi se"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-white/70 transition hover:border-cyan-500/40 hover:text-white"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-white/70 transition hover:border-amber-500/40 hover:text-white"
           >
             <LogOut className="h-4 w-4" />
           </button>
@@ -250,9 +250,9 @@ function PerformerDashboard({
         <button
           type="button"
           onClick={() => navigate(performerPath(profile.id))}
-          className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl border border-white/[0.08] bg-white/[0.04] py-2 text-xs font-medium text-white/85 transition hover:border-cyan-500/40 hover:text-cyan-300"
+          className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl border border-white/[0.08] bg-white/[0.04] py-2 text-xs font-medium text-white/85 transition hover:border-amber-500/40 hover:text-amber-300"
         >
-          <ExternalLink className="h-3.5 w-3.5 text-cyan-400" /> Pogledaj moj javni EPK profil
+          <ExternalLink className="h-3.5 w-3.5 text-amber-400" /> Pogledaj moj javni EPK profil
         </button>
       </div>
 
@@ -280,7 +280,7 @@ function PerformerDashboard({
                 <motion.span
                   layoutId="profile-dashboard-tab-pill"
                   transition={SPRING_TRANSITION}
-                  className="absolute inset-0 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-600 shadow-lg shadow-cyan-500/20"
+                  className="absolute inset-0 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 shadow-lg shadow-amber-500/20"
                 />
               )}
               <Icon className="relative z-10 h-4 w-4" />

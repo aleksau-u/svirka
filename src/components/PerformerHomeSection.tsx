@@ -23,7 +23,7 @@ import AudioEqualizer from './AudioEqualizer'
 import { useAuth } from '../context/AuthContext'
 import { supabase } from '../lib/supabase'
 import { fetchEmergencyGigsData, type EmergencyGigsFetchResult } from '../lib/emergencyGigs'
-import { formatDateLong } from '../lib/dates'
+import { addDays, formatDateLong, toISODate } from '../lib/dates'
 import { buildSosReplyMessage, buildViberUrl, buildWhatsAppUrl } from '../lib/messaging'
 import { navigate } from '../lib/router'
 import type { EmergencyGig, GigListingType, Profile } from '../types/database'
@@ -38,7 +38,7 @@ const INFO_CARDS = [
     title: '0% provizije',
     description: 'Direktno dogovaranje preko aplikacije, WhatsAppa ili Vibera.',
     icon: BadgePercent,
-    accentClass: 'border-cyan-500/35 bg-cyan-500/10 text-cyan-400',
+    accentClass: 'border-amber-500/35 bg-amber-500/10 text-amber-400',
   },
   {
     title: 'Pametni kalendar',
@@ -50,7 +50,7 @@ const INFO_CARDS = [
     title: 'Brze prijave',
     description: 'Javi se na otvorene svirke i hitne SOS zamjene.',
     icon: Zap,
-    accentClass: 'border-sky-400/35 bg-sky-500/15 text-sky-300',
+    accentClass: 'border-orange-500/35 bg-orange-500/15 text-amber-300',
   },
 ] as const
 
@@ -81,6 +81,7 @@ export default function PerformerHomeSection({
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [realtimeLive, setRealtimeLive] = useState(false)
+  const [tomorrowIso] = useState(() => toISODate(addDays(new Date(), 1)))
 
   const isPerformer = profile?.role === 'performer'
 
@@ -150,15 +151,15 @@ export default function PerformerHomeSection({
       <section className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-br from-[#0F141F] via-[#0B111E] to-[#070A10] p-5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_18px_44px_rgba(0,0,0,0.5)] sm:p-6">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-cyan-500/15 blur-3xl"
+          className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-amber-500/15 blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-16 left-1/3 h-40 w-40 rounded-full bg-blue-600/12 blur-3xl"
+          className="pointer-events-none absolute -bottom-16 left-1/3 h-40 w-40 rounded-full bg-orange-500/12 blur-3xl"
         />
 
         <div className="relative space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/35 bg-cyan-500/10 px-3 py-1 text-[11px] font-semibold text-cyan-300">
+          <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/35 bg-amber-500/10 px-3 py-1 text-[11px] font-semibold text-amber-300">
             <AudioEqualizer size="sm" />
             <span>Za bendove, pjevače i DJ-eve</span>
           </div>
@@ -178,7 +179,7 @@ export default function PerformerHomeSection({
               type="button"
               whileTap={{ scale: 0.98 }}
               onClick={handleHeroCta}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-600 px-5 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:brightness-110"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 px-5 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-amber-500/20 transition hover:brightness-110"
             >
               <Mic2 className="h-4 w-4" />
               <span>{isPerformer ? 'Otvori moj profil' : 'Kreiraj profil izvođača'}</span>
@@ -239,7 +240,7 @@ export default function PerformerHomeSection({
           <button
             type="button"
             onClick={() => onOpenSosModal({ showForm: false })}
-            className="text-xs font-semibold text-cyan-400 transition hover:text-cyan-300"
+            className="text-xs font-semibold text-amber-400 transition hover:text-amber-300"
           >
             Svi oglasi →
           </button>
@@ -253,11 +254,11 @@ export default function PerformerHomeSection({
 
         {loading ? (
           <div className="flex justify-center rounded-2xl border border-white/[0.08] bg-[#0F141F]/90 py-14 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] backdrop-blur-xl">
-            <Loader2 className="h-7 w-7 animate-spin text-cyan-400" />
+            <Loader2 className="h-7 w-7 animate-spin text-amber-400" />
           </div>
         ) : gigs.length === 0 ? (
           <div className="flex flex-col items-center gap-3 rounded-2xl border border-white/[0.08] bg-[#0F141F]/90 px-5 py-12 text-center shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] backdrop-blur-xl">
-            <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-cyan-500/30 bg-cyan-500/10 text-cyan-400">
+            <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-500/30 bg-amber-500/10 text-amber-400">
               <Sparkles className="h-6 w-6" />
             </span>
             <div className="space-y-1">
@@ -290,7 +291,11 @@ export default function PerformerHomeSection({
               const venue = venues.get(gig.venue_id)
               const isTender = gig.listing_type === 'tender'
               const isClientGig = venue?.role === 'client'
-              const venueName = venue?.full_name ?? (isClientGig ? 'Privatni organizator' : 'Lokal')
+              const isPerformerGig = venue?.role === 'performer'
+              const isUrgentSos = !isTender && gig.event_date <= tomorrowIso
+              const venueName =
+                venue?.full_name ??
+                (isPerformerGig ? 'Izvođač / Bend' : isClientGig ? 'Privatni organizator' : 'Lokal')
               const dateLabel = formatDateLong(gig.event_date)
               const phone = gig.contact_phone || venue?.phone_whatsapp
               const replyMsg = buildSosReplyMessage({
@@ -307,37 +312,54 @@ export default function PerformerHomeSection({
                 ? [gig.event_type || 'Proslava', gig.guest_count ? `~${gig.guest_count} gostiju` : null]
                     .filter(Boolean)
                     .join(' • ')
-                : 'Hitna zamjena (SOS)'
+                : isPerformerGig
+                  ? 'Bend traži zamjenu'
+                  : 'Otvorena svirka'
+
+              const cardBorderClass = isUrgentSos
+                ? 'border-rose-500/35 hover:border-rose-400/55'
+                : isPerformerGig
+                  ? 'border-amber-500/30 hover:border-amber-400/50'
+                  : 'border-cyan-500/30 hover:border-cyan-400/50'
 
               return (
                 <motion.article
                   key={gig.id}
                   variants={CARD_ITEM}
                   whileHover={{ y: -2 }}
-                  className={`flex flex-col justify-between gap-3 rounded-2xl border bg-[#0F141F]/90 p-4 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] backdrop-blur-xl transition-colors ${
-                    isTender
-                      ? 'border-white/[0.08] hover:border-cyan-500/40'
-                      : 'border-rose-500/30 hover:border-rose-400/50'
-                  }`}
+                  className={`flex flex-col justify-between gap-3 rounded-2xl border bg-[#0F141F]/90 p-4 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] backdrop-blur-xl transition-colors ${cardBorderClass}`}
                 >
                   <div className="space-y-2.5">
                     {/* Gornji red: tip događaja / SOS + budžet */}
                     <div className="flex items-center justify-between gap-2">
-                      {isTender ? (
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/40 bg-cyan-500/10 px-2.5 py-1 text-[11px] font-semibold text-cyan-300 tabular-nums">
-                          <Sparkles className="h-3 w-3 shrink-0 text-cyan-400" />
-                          <span>{eventBadge}</span>
-                        </span>
-                      ) : (
+                      {isUrgentSos ? (
                         <span className="inline-flex items-center gap-1 rounded-full border border-rose-500/40 bg-rose-500/20 px-2.5 py-1 text-[11px] font-bold tracking-wide text-rose-400">
                           <AlertTriangle className="h-3 w-3 shrink-0" />
                           SOS HITNO
                         </span>
+                      ) : isPerformerGig ? (
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/35 bg-amber-500/12 px-2.5 py-1 text-[11px] font-semibold text-amber-300">
+                          <Mic2 className="h-3 w-3 shrink-0 text-amber-400" />
+                          <span>{eventBadge}</span>
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/35 bg-cyan-500/10 px-2.5 py-1 text-[11px] font-semibold text-cyan-300 tabular-nums">
+                          <Sparkles className="h-3 w-3 shrink-0 text-cyan-400" />
+                          <span>{eventBadge}</span>
+                        </span>
                       )}
 
                       {gig.budget != null ? (
-                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-cyan-500/40 bg-cyan-500/10 px-2.5 py-1 text-xs font-bold text-cyan-300 tabular-nums">
-                          <Banknote className="h-3.5 w-3.5 text-cyan-400" />
+                        <span
+                          className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-bold tabular-nums ${
+                            isPerformerGig
+                              ? 'border-amber-500/35 bg-amber-500/10 text-amber-300'
+                              : 'border-cyan-500/35 bg-cyan-500/10 text-cyan-300'
+                          }`}
+                        >
+                          <Banknote
+                            className={`h-3.5 w-3.5 ${isPerformerGig ? 'text-amber-400' : 'text-cyan-400'}`}
+                          />
                           {gig.budget} €
                         </span>
                       ) : (
@@ -350,22 +372,30 @@ export default function PerformerHomeSection({
                     {/* Naziv organizatora + grad */}
                     <div className="min-w-0">
                       <h3 className="flex items-center gap-1.5 truncate text-base font-bold text-white">
-                        {isTender || isClientGig ? (
+                        {isPerformerGig ? (
+                          <Mic2 className="h-4 w-4 shrink-0 text-amber-400" />
+                        ) : isTender || isClientGig ? (
                           <PartyPopper
-                            className={`h-4 w-4 shrink-0 ${isTender ? 'text-cyan-400' : 'text-rose-400'}`}
+                            className={`h-4 w-4 shrink-0 ${isUrgentSos ? 'text-rose-400' : 'text-cyan-400'}`}
                           />
                         ) : (
-                          <Building2 className="h-4 w-4 shrink-0 text-rose-400" />
+                          <Building2
+                            className={`h-4 w-4 shrink-0 ${isUrgentSos ? 'text-rose-400' : 'text-cyan-400'}`}
+                          />
                         )}
                         <span className="truncate">{venueName}</span>
                       </h3>
                       <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-white/65">
                         <span className="inline-flex items-center gap-1">
-                          <MapPin className="h-3.5 w-3.5 text-cyan-400" />
+                          <MapPin
+                            className={`h-3.5 w-3.5 ${isPerformerGig ? 'text-amber-400' : 'text-cyan-400'}`}
+                          />
                           {gig.city}
                         </span>
                         <span className="inline-flex items-center gap-1 tabular-nums">
-                          <CalendarDays className="h-3.5 w-3.5 text-cyan-400" />
+                          <CalendarDays
+                            className={`h-3.5 w-3.5 ${isUrgentSos ? 'text-rose-400' : isPerformerGig ? 'text-amber-400' : 'text-cyan-400'}`}
+                          />
                           {dateLabel}
                         </span>
                         {isTender && gig.guest_count && (
@@ -405,7 +435,7 @@ export default function PerformerHomeSection({
                         href={waUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-600 py-2.5 text-xs font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:brightness-110 active:scale-[0.98]"
+                        className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 py-2.5 text-xs font-semibold text-slate-950 shadow-lg shadow-amber-500/20 transition hover:brightness-110 active:scale-[0.98]"
                       >
                         <MessageCircle className="h-4 w-4" />
                         Javi se na oglas
@@ -413,7 +443,7 @@ export default function PerformerHomeSection({
                     ) : viberUrl ? (
                       <a
                         href={viberUrl}
-                        className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-600 py-2.5 text-xs font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:brightness-110 active:scale-[0.98]"
+                        className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 py-2.5 text-xs font-semibold text-slate-950 shadow-lg shadow-amber-500/20 transition hover:brightness-110 active:scale-[0.98]"
                       >
                         <Phone className="h-4 w-4" />
                         Javi se na oglas
@@ -422,7 +452,7 @@ export default function PerformerHomeSection({
                       <button
                         type="button"
                         onClick={() => onOpenSosModal({ showForm: false })}
-                        className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-600 py-2.5 text-xs font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:brightness-110 active:scale-[0.98]"
+                        className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 py-2.5 text-xs font-semibold text-slate-950 shadow-lg shadow-amber-500/20 transition hover:brightness-110 active:scale-[0.98]"
                       >
                         Javi se na oglas
                         <ArrowRight className="h-3.5 w-3.5" />

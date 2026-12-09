@@ -1,5 +1,13 @@
-const CACHE_NAME = 'svirka-shell-v1'
-const PRECACHE_URLS = ['/', '/manifest.json', '/icon.svg']
+const CACHE_NAME = 'svirka-shell-v2'
+const PRECACHE_URLS = [
+  '/',
+  '/manifest.json',
+  '/logo.svg',
+  '/favicon.ico',
+  '/apple-touch-icon.png',
+  '/icon-192.png',
+  '/icon-512.png',
+]
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -46,8 +54,15 @@ self.addEventListener('fetch', (event) => {
     return
   }
 
-  // Hashed Vite bundle fajlovi (/assets/*): cache-first
-  if (url.pathname.startsWith('/assets/') || url.pathname === '/icon.svg') {
+  // Hashed Vite bundle fajlovi (/assets/*) i brend ikonice: cache-first
+  if (
+    url.pathname.startsWith('/assets/') ||
+    url.pathname === '/logo.svg' ||
+    url.pathname === '/favicon.ico' ||
+    url.pathname === '/apple-touch-icon.png' ||
+    url.pathname === '/icon-192.png' ||
+    url.pathname === '/icon-512.png'
+  ) {
     event.respondWith(
       caches.match(request).then(
         (cached) =>

@@ -203,9 +203,16 @@ export default function PerformersMap({
               {/* Detalji */}
               <div className="min-w-0 flex-1">
                 <div className="flex items-start justify-between gap-2">
-                  <h3 className="truncate text-sm font-bold text-white">
-                    {selectedItem.performer.fullName}
-                  </h3>
+                  <div className="flex min-w-0 items-center gap-1.5">
+                    <h3 className="truncate text-sm font-bold text-white">
+                      {selectedItem.performer.fullName}
+                    </h3>
+                    {selectedItem.performer.isDemo && (
+                      <span className="shrink-0 rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-medium text-amber-200">
+                        Demo primjer
+                      </span>
+                    )}
+                  </div>
                   <motion.button
                     type="button"
                     whileTap={{ scale: 0.9 }}

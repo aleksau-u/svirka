@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { motion } from 'motion/react'
-import { Loader2, Lock, Mail, Music2 } from 'lucide-react'
+import { Loader2, Lock, Mail } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 
 interface AuthModalProps {
@@ -63,10 +63,12 @@ export default function AuthModal({ onContinueAsGuest }: AuthModalProps) {
   return (
     <div className="flex min-h-screen flex-col justify-center px-6 py-10">
       <div className="mb-8 text-center">
-        <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-600 text-slate-950 shadow-lg shadow-cyan-500/25">
-          <Music2 className="h-8 w-8" />
-        </div>
-        <h1 className="text-3xl font-bold tracking-tight">Svirka</h1>
+        <img
+          src="/logo.svg"
+          alt="Svirka"
+          className="mx-auto mb-3 h-16 w-16 object-contain drop-shadow-[0_0_24px_rgba(34,211,238,0.22)]"
+        />
+        <h1 className="text-2xl font-extrabold tracking-[0.18em]">SVIRKA</h1>
         <p className="mt-2 text-sm text-white/60">
           Bukiraj klupske izvođače direktno, bez posrednika.
         </p>

@@ -10,6 +10,7 @@ import {
   LogIn,
   MapPin,
   MessageCircle,
+  Mic2,
   PartyPopper,
   Phone,
   Plus,
@@ -23,7 +24,7 @@ import AnimatedCheckmark from './AnimatedCheckmark'
 import { useAuth } from '../context/AuthContext'
 import { supabase } from '../lib/supabase'
 import { fetchEmergencyGigsData, type EmergencyGigsFetchResult } from '../lib/emergencyGigs'
-import { formatDateLong, todayISO } from '../lib/dates'
+import { addDays, formatDateLong, todayISO, toISODate } from '../lib/dates'
 import { buildSosReplyMessage, buildViberUrl, buildWhatsAppUrl } from '../lib/messaging'
 import { ALL_CITIES } from '../data/locations'
 import type { EmergencyGig, GigListingType, Profile } from '../types/database'
@@ -668,7 +669,12 @@ export default function EmergencyGigsModal({
               const venue = venues.get(gig.venue_id)
               const isTender = gig.listing_type === 'tender'
               const isClientGig = venue?.role === 'client'
-              const venueName = venue?.full_name ?? (isClientGig ? 'Privatni organizator' : 'Lokal')
+              const isPerformerGig = venue?.role === 'performer'
+              const tomorrowIso = toISODate(addDays(new Date(), 1))
+              const isUrgentSos = !isTender && gig.event_date <= tomorrowIso
+              const venueName =
+                venue?.full_name ??
+                (isPerformerGig ? 'Izvođač / Bend' : isClientGig ? 'Privatni organizator' : 'Lokal')
               const dateLabel = formatDateLong(gig.event_date)
               const isOwner = profile?.id === gig.venue_id
 
@@ -690,30 +696,47 @@ export default function EmergencyGigsModal({
                 .filter(Boolean)
                 .join(' • ')
 
+              const cardBorderClass = isUrgentSos
+                ? 'border-rose-500/35'
+                : isPerformerGig
+                  ? 'border-amber-500/30'
+                  : 'border-cyan-500/30'
+
               return (
                 <article
                   key={gig.id}
-                  className={`space-y-3 rounded-2xl border bg-[#0F141F]/90 p-4 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] backdrop-blur-xl ${
-                    isTender ? 'border-cyan-500/35' : 'border-rose-500/30'
-                  }`}
+                  className={`space-y-3 rounded-2xl border bg-[#0F141F]/90 p-4 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] backdrop-blur-xl ${cardBorderClass}`}
                 >
                   {/* Bedž tipa oglasa + budžet */}
                   <div className="flex items-center justify-between gap-2">
-                    {isTender ? (
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/40 bg-cyan-500/10 px-2.5 py-1 text-[11px] font-semibold text-cyan-300 tabular-nums">
-                        <Sparkles className="h-3 w-3 shrink-0 text-cyan-400" />
-                        <span>{tenderBadgeText}</span>
-                      </span>
-                    ) : (
+                    {isUrgentSos ? (
                       <span className="inline-flex items-center gap-1 rounded-full border border-rose-500/40 bg-rose-500/20 px-2.5 py-1 text-[11px] font-bold tracking-wide text-rose-400">
                         <AlertTriangle className="h-3 w-3 shrink-0" />
                         HITNO
                       </span>
+                    ) : isPerformerGig ? (
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/35 bg-amber-500/12 px-2.5 py-1 text-[11px] font-semibold text-amber-300">
+                        <Mic2 className="h-3 w-3 shrink-0 text-amber-400" />
+                        <span>Bend traži zamjenu</span>
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/35 bg-cyan-500/10 px-2.5 py-1 text-[11px] font-semibold text-cyan-300 tabular-nums">
+                        <Sparkles className="h-3 w-3 shrink-0 text-cyan-400" />
+                        <span>{isTender ? tenderBadgeText : 'Traži se muzika'}</span>
+                      </span>
                     )}
 
                     {gig.budget != null ? (
-                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-cyan-500/40 bg-cyan-500/10 px-2.5 py-1 text-xs font-semibold text-cyan-300 tabular-nums">
-                        <Banknote className="h-3.5 w-3.5 text-cyan-400" />
+                      <span
+                        className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-semibold tabular-nums ${
+                          isPerformerGig
+                            ? 'border-amber-500/40 bg-amber-500/10 text-amber-300'
+                            : 'border-cyan-500/40 bg-cyan-500/10 text-cyan-300'
+                        }`}
+                      >
+                        <Banknote
+                          className={`h-3.5 w-3.5 ${isPerformerGig ? 'text-amber-400' : 'text-cyan-400'}`}
+                        />
                         {gig.budget} €
                       </span>
                     ) : (
@@ -726,18 +749,24 @@ export default function EmergencyGigsModal({
                   {/* Naslov i grad */}
                   <div className="min-w-0">
                     <h3 className="flex items-center gap-1.5 truncate text-base font-bold">
-                      {isTender || isClientGig ? (
+                      {isPerformerGig ? (
+                        <Mic2 className="h-4 w-4 shrink-0 text-amber-400" />
+                      ) : isTender || isClientGig ? (
                         <PartyPopper
-                          className={`h-4 w-4 shrink-0 ${isTender ? 'text-cyan-400' : 'text-rose-400'}`}
+                          className={`h-4 w-4 shrink-0 ${isUrgentSos ? 'text-rose-400' : 'text-cyan-400'}`}
                         />
                       ) : (
-                        <Building2 className="h-4 w-4 shrink-0 text-rose-400" />
+                        <Building2
+                          className={`h-4 w-4 shrink-0 ${isUrgentSos ? 'text-rose-400' : 'text-cyan-400'}`}
+                        />
                       )}
                       <span className="truncate">{venueName}</span>
                     </h3>
                     <p className="mt-0.5 flex items-center gap-2 text-xs text-white/60">
                       <span className="inline-flex items-center gap-1">
-                        <MapPin className="h-3.5 w-3.5 shrink-0 text-cyan-400/80" />
+                        <MapPin
+                          className={`h-3.5 w-3.5 shrink-0 ${isPerformerGig ? 'text-amber-400/80' : 'text-cyan-400/80'}`}
+                        />
                         {gig.city}
                       </span>
                       {isTender && gig.guest_count && (
@@ -753,9 +782,11 @@ export default function EmergencyGigsModal({
                   <div className="flex flex-wrap items-center gap-1.5">
                     <span
                       className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium tabular-nums ${
-                        isTender
-                          ? 'border-cyan-500/40 bg-cyan-500/10 text-cyan-200'
-                          : 'border-rose-500/35 bg-rose-500/15 text-rose-400'
+                        isUrgentSos
+                          ? 'border-rose-500/35 bg-rose-500/15 text-rose-400'
+                          : isPerformerGig
+                            ? 'border-amber-500/40 bg-amber-500/10 text-amber-200'
+                            : 'border-cyan-500/40 bg-cyan-500/10 text-cyan-200'
                       }`}
                     >
                       <CalendarDays className="h-3.5 w-3.5" />

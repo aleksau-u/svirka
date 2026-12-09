@@ -191,7 +191,24 @@ export default function PerformerProfilePage({
     calendarRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
   }
 
+  function handleAddBandCta() {
+    if (!user) {
+      try {
+        sessionStorage.setItem('svirka:intendedRole', 'performer')
+      } catch {
+        // ignore storage errors
+      }
+      onRequireAuth()
+      return
+    }
+    navigate('/profile')
+  }
+
   function handleSelectDate(date: string) {
+    if (performer?.isDemo) {
+      setToastMessage('Ovo je demo primjer profila. Dodaj svoj bend ili izaberi registrovanog izvođača.')
+      return
+    }
     setSelectedDate(date)
     setToastMessage(null)
     setHighlightCalendar(false)
@@ -204,6 +221,10 @@ export default function PerformerProfilePage({
   }
 
   function handleCta() {
+    if (performer?.isDemo) {
+      handleAddBandCta()
+      return
+    }
     if (!selectedDate) {
       focusCalendar('Prvo odaberite slobodan datum u kalendaru')
       return
@@ -224,6 +245,10 @@ export default function PerformerProfilePage({
   }
 
   function handleSelectPackage(pkg: PerformancePackage) {
+    if (performer?.isDemo) {
+      setToastMessage('Ovo je demo primjer profila — ovako će klijenti birati tvoje pakete nastupa.')
+      return
+    }
     const isDeselect = selectedPackage?.id === pkg.id
     if (isDeselect) {
       setSelectedPackage(null)
@@ -365,7 +390,7 @@ export default function PerformerProfilePage({
     .sort((a, b) => a.date.localeCompare(b.date))
 
   return (
-    <div className="pb-24 md:mx-auto md:max-w-2xl md:pt-4">
+    <div className="pb-36 md:mx-auto md:max-w-2xl md:pb-28 md:pt-4">
       <AnimatePresence>
         {toastMessage && (
           <motion.div
@@ -400,8 +425,8 @@ export default function PerformerProfilePage({
 
         <div className="absolute right-4 top-4 flex items-center gap-2">
           {performer.isDemo && (
-            <span className="rounded-full border border-white/[0.12] bg-[#070A10]/65 px-2.5 py-1 text-[11px] font-medium text-white/80 backdrop-blur-xl">
-              Demo profil
+            <span className="rounded-full border border-amber-500/35 bg-[#070A10]/75 px-2.5 py-1 text-[11px] font-medium text-amber-200 backdrop-blur-xl">
+              Demo primjer
             </span>
           )}
           <motion.button
@@ -431,7 +456,7 @@ export default function PerformerProfilePage({
         <div className="pointer-events-none absolute inset-x-0 bottom-0 p-4">
           <div className="flex items-center gap-2.5">
             <h1 className="text-3xl font-bold leading-tight text-white">{performer.fullName}</h1>
-            <span className="inline-flex h-7 items-center justify-center rounded-full border border-cyan-500/40 bg-[#0F141F]/80 px-2.5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] backdrop-blur-md">
+            <span className="inline-flex h-7 items-center justify-center rounded-full border border-amber-500/40 bg-[#0F141F]/80 px-2.5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] backdrop-blur-md">
               <AudioEqualizer size="md" />
             </span>
           </div>
@@ -442,8 +467,8 @@ export default function PerformerProfilePage({
               {performer.lineupType && <> · {LINEUP_LABELS[performer.lineupType]}</>}
             </span>
             {performer.averageRating != null && performer.reviewCount > 0 && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-cyan-500/40 bg-[#070A10]/70 px-2.5 py-0.5 text-xs font-semibold text-cyan-300 tabular-nums backdrop-blur-md">
-                <Star className="h-3 w-3 fill-cyan-400 text-cyan-400" />
+              <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/40 bg-[#070A10]/70 px-2.5 py-0.5 text-xs font-semibold text-amber-300 tabular-nums backdrop-blur-md">
+                <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
                 {performer.averageRating.toFixed(1)}
                 <span className="text-white/55">({performer.reviewCount})</span>
               </span>
@@ -477,8 +502,8 @@ export default function PerformerProfilePage({
               </span>
             )}
             {acceptedGigsCount >= 1 && (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/15 px-3 py-1 text-xs font-medium text-emerald-400 tabular-nums">
-                <CheckCircle2 className="h-3.5 w-3.5" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/35 bg-amber-500/12 px-3 py-1 text-xs font-medium text-amber-300 tabular-nums">
+                <CheckCircle2 className="h-3.5 w-3.5 text-amber-400" />
                 Preko Svirke: {acceptedGigsCount} zakazanih nastupa
               </span>
             )}
@@ -540,7 +565,7 @@ export default function PerformerProfilePage({
           <section className="rounded-2xl border border-white/[0.08] bg-[#0F141F]/90 p-4 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] backdrop-blur-xl">
             <div className="mb-3 flex items-baseline justify-between gap-2">
               <h2 className="flex items-center gap-2 text-base font-semibold">
-                <Package className="h-4 w-4 text-cyan-400" />
+                <Package className="h-4 w-4 text-amber-400" />
                 Paketi nastupa
               </h2>
               <span className="text-[11px] text-white/50">Dodirni paket za brz upit</span>
@@ -556,8 +581,8 @@ export default function PerformerProfilePage({
                     onClick={() => handleSelectPackage(pkg)}
                     className={`block w-full rounded-xl border p-3.5 text-left transition ${
                       active
-                        ? 'border-cyan-400/65 bg-cyan-500/15 shadow-md shadow-cyan-500/15'
-                        : 'border-white/[0.08] bg-white/[0.03] hover:border-cyan-500/35 hover:bg-white/[0.05]'
+                        ? 'border-amber-400/65 bg-amber-500/15 shadow-md shadow-amber-500/15'
+                        : 'border-white/[0.08] bg-white/[0.03] hover:border-amber-500/35 hover:bg-white/[0.05]'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-3">
@@ -565,17 +590,17 @@ export default function PerformerProfilePage({
                         <div className="flex items-center gap-2">
                           <span className="text-sm font-bold text-white">{pkg.name}</span>
                           {active && (
-                            <span className="inline-flex items-center gap-0.5 rounded-full bg-cyan-400 px-1.5 py-0.5 text-[10px] font-bold text-slate-950">
+                            <span className="inline-flex items-center gap-0.5 rounded-full bg-amber-400 px-1.5 py-0.5 text-[10px] font-bold text-slate-950">
                               <Check className="h-2.5 w-2.5" /> Izabran
                             </span>
                           )}
                         </div>
                         <p className="mt-0.5 inline-flex items-center gap-1 text-xs text-white/55">
-                          <Clock className="h-3 w-3 text-cyan-400" />
+                          <Clock className="h-3 w-3 text-amber-400" />
                           {pkg.duration}
                         </p>
                       </div>
-                      <span className="shrink-0 rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-2.5 py-1 text-sm font-bold text-cyan-300 tabular-nums">
+                      <span className="shrink-0 rounded-lg border border-amber-500/40 bg-amber-500/10 px-2.5 py-1 text-sm font-bold text-amber-300 tabular-nums">
                         {pkg.price} €
                       </span>
                     </div>
@@ -713,11 +738,11 @@ export default function PerformerProfilePage({
           <section className="rounded-2xl border border-white/[0.08] bg-[#0F141F]/90 p-4 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] backdrop-blur-xl">
             <div className="mb-3 flex items-center justify-between gap-2">
               <h2 className="flex items-center gap-2 text-base font-semibold">
-                <Star className="h-4 w-4 fill-cyan-400 text-cyan-400" />
+                <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
                 Verifikovane recenzije
               </h2>
               {performer.averageRating != null && (
-                <span className="inline-flex items-center gap-1 rounded-full border border-cyan-500/40 bg-cyan-500/10 px-2.5 py-0.5 text-xs font-bold text-cyan-300 tabular-nums">
+                <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-500/10 px-2.5 py-0.5 text-xs font-bold text-amber-300 tabular-nums">
                   {performer.averageRating.toFixed(1)} · {reviews.length}{' '}
                   {reviews.length === 1 ? 'ocjena' : 'ocjene'}
                 </span>
@@ -748,7 +773,7 @@ export default function PerformerProfilePage({
                           key={idx}
                           className={`h-3.5 w-3.5 ${
                             idx < rev.rating
-                              ? 'fill-cyan-400 text-cyan-400'
+                              ? 'fill-amber-400 text-amber-400'
                               : 'text-white/20'
                           }`}
                         />
@@ -768,7 +793,9 @@ export default function PerformerProfilePage({
         <section ref={calendarRef} className="scroll-mt-16">
           <div className="mb-2 flex items-baseline justify-between gap-2">
             <h2 className="text-lg font-semibold">Kalendar zauzetosti</h2>
-            <span className="text-xs text-white/50">Klikni na slobodan datum</span>
+            <span className="text-xs text-white/50">
+              {performer.isDemo ? 'Demo primjer kalendara' : 'Klikni na slobodan datum'}
+            </span>
           </div>
           <AvailabilityCalendar
             blocks={blocks}
@@ -789,18 +816,37 @@ export default function PerformerProfilePage({
         </section>
       </div>
 
-      {/* Fiksni CTA (iznad bottom navigacije na mobilnom, na dnu na desktopu) */}
-      <div className="pointer-events-none fixed bottom-16 left-1/2 z-30 w-full max-w-[480px] -translate-x-1/2 bg-gradient-to-t from-[#070A10] via-[#070A10]/85 to-transparent px-4 pb-3 pt-6 md:bottom-0 md:max-w-2xl">
-        <motion.button
-          type="button"
-          whileTap={{ scale: 0.98 }}
-          onClick={handleCta}
-          className="pointer-events-auto w-full rounded-2xl bg-gradient-to-r from-cyan-400 to-blue-600 py-3.5 text-base font-semibold text-slate-950 tabular-nums shadow-lg shadow-cyan-500/20 transition hover:brightness-110"
-        >
-          {selectedDate
-            ? `Pošalji upit · ${formatDateLong(selectedDate)}`
-            : 'Pošalji upit za svirku'}
-        </motion.button>
+      {/* Fiksni CTA ili informativni Demo baner */}
+      <div className="pointer-events-none fixed bottom-16 left-1/2 z-30 w-full max-w-[480px] -translate-x-1/2 bg-gradient-to-t from-[#070A10] via-[#070A10]/92 to-transparent px-4 pb-3 pt-6 md:bottom-0 md:max-w-2xl">
+        {performer.isDemo ? (
+          <div className="pointer-events-auto flex flex-col gap-2.5 rounded-2xl border border-amber-500/35 bg-[#0F141F]/95 p-3.5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_16px_40px_rgba(0,0,0,0.75)] backdrop-blur-xl sm:flex-row sm:items-center sm:justify-between">
+            <div className="min-w-0">
+              <p className="text-xs font-semibold text-amber-300">Demo primjer profila</p>
+              <p className="mt-0.5 text-[11px] leading-snug text-white/65">
+                Svirka je upravo lansirana — prikaži svoj bend, kalendar i pakete bez provizije.
+              </p>
+            </div>
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.98 }}
+              onClick={handleAddBandCta}
+              className="shrink-0 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 px-4 py-2.5 text-xs font-semibold text-slate-950 shadow-lg shadow-amber-500/20 transition hover:brightness-110 sm:text-sm"
+            >
+              Dodaj svoj bend na Svirku
+            </motion.button>
+          </div>
+        ) : (
+          <motion.button
+            type="button"
+            whileTap={{ scale: 0.98 }}
+            onClick={handleCta}
+            className="pointer-events-auto w-full rounded-2xl bg-gradient-to-r from-cyan-400 to-blue-600 py-3.5 text-base font-semibold text-slate-950 tabular-nums shadow-lg shadow-cyan-500/20 transition hover:brightness-110"
+          >
+            {selectedDate
+              ? `Pošalji upit · ${formatDateLong(selectedDate)}`
+              : 'Pošalji upit za svirku'}
+          </motion.button>
+        )}
       </div>
 
       <AnimatePresence>

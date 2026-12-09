@@ -86,7 +86,7 @@ function escapeHtml(value: string): string {
 }
 
 function resolveAbsoluteImage(image: string | null | undefined, origin: string): string {
-  if (!image) return `${origin}/icon.svg`
+  if (!image) return `${origin}/icon-512.png`
   if (image.startsWith('http://') || image.startsWith('https://')) return image
   if (image.startsWith('/')) return `${origin}${image}`
   return `${origin}/${image}`
@@ -241,7 +241,7 @@ export default async function handler(request: Request): Promise<Response> {
     title: 'Svirka — Bukiraj bend, pjevača ili DJ-a direktno',
     description:
       'Provjeri slobodne termine, poslušaj nastupe i pošalji direktan upit izvođačima bez provizije.',
-    image: `${origin}/icon.svg`,
+    image: `${origin}/icon-512.png`,
     url: pageUrl,
   }
 

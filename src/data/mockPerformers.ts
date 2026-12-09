@@ -12,6 +12,7 @@ export const MOCK_PERFORMERS: PerformerView[] = [
     fullName: 'Bend „Zlatna Šljiva“',
     city: 'Beograd',
     avatarUrl: null,
+    phoneWhatsapp: null,
     bio: 'Šestoro ljudi, harmonika, truba i prava kafanska atmosfera. Svirka za svadbe, slave i kafane do zore — od Šabana i Zdravka do Dine Merlina. Dolazimo sa kompletnim ozvučenjem i rasvjetom.',
     repertoire:
       'Toma Zdravković, Šaban Šaulić, Haris Džinović, Halid Bešlić, Zdravko Čolić, Dino Merlin, Lepa Brena, Aca Lukas, starogradske pjesme i svadbena kola.',
@@ -76,6 +77,7 @@ export const MOCK_PERFORMERS: PerformerView[] = [
     fullName: 'Ana & Luka Akustik',
     city: 'Trebinje',
     avatarUrl: null,
+    phoneWhatsapp: null,
     bio: 'Akustični duo — gitara i vokal. Pop/rock hitovi 80-ih do danas u toplom, nenametljivom aranžmanu, savršeno za večere, terase i vinske podrume.',
     repertoire:
       'Oliver Dragojević, Gibonni, Nina Badrić, Sergej Ćetković, Dino Merlin, Ed Sheeran, Sting, Adele, Coldplay i akustični Ex-Yu pop/rock hitovi.',
@@ -133,6 +135,7 @@ export const MOCK_PERFORMERS: PerformerView[] = [
     fullName: 'DJ Nemanja Vuk',
     city: 'Novi Sad',
     avatarUrl: null,
+    phoneWhatsapp: null,
     bio: 'Resident DJ novosadskih klubova. House, deep i commercial miks sa balkanskim edit-ima koji dižu podijum. Sopstveni kontroler, zvučnici i light show.',
     repertoire:
       'Deep & Afro House, Tech House, 2000s/2010s commercial pop remix-i, Calvin Harris, David Guetta, Fred again.., kao i klupski Ex-Yu i Balkan edit-i.',
@@ -190,6 +193,7 @@ export const MOCK_PERFORMERS: PerformerView[] = [
     fullName: 'Mladen Solo Live',
     city: 'Budva',
     avatarUrl: null,
+    phoneWhatsapp: null,
     bio: 'Jedan čovjek, gitara i loop stanica. Ex-Yu klasici i pop/rock evergreen-i, od Bajage do Parnog Valjka. Idealan za plažne barove i ljetne bašte uz Jadran.',
     repertoire:
       'Bajaga, Parni Valjak, Bijelo Dugme, Prljavo Kazalište, EKV, Crvena Jabuka, Zdravko Čolić, Massimo, uz strane rock klasike (Pink Floyd, Dire Straits, Oasis).',

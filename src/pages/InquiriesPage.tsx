@@ -142,6 +142,7 @@ export default function InquiriesPage({ onRequireAuth }: InquiriesPageProps) {
   const [realtimeLive, setRealtimeLive] = useState(false)
 
   const role = profile?.role ?? null
+  const isPerformer = role === 'performer'
   const isOrganizer = role === 'venue' || role === 'client'
   const profileId = profile?.id ?? null
   const activeKey = profileId && role ? `${role}:${profileId}` : null
@@ -469,7 +470,11 @@ export default function InquiriesPage({ onRequireAuth }: InquiriesPageProps) {
                   <motion.span
                     layoutId="inquiries-filter-tab-pill"
                     transition={SPRING_TRANSITION}
-                    className="absolute inset-0 rounded-full bg-gradient-to-r from-cyan-400 to-blue-600 shadow-lg shadow-cyan-500/20"
+                    className={`absolute inset-0 rounded-full shadow-lg ${
+                      isPerformer
+                        ? 'bg-gradient-to-r from-amber-400 to-orange-500 shadow-amber-500/20'
+                        : 'bg-gradient-to-r from-cyan-400 to-blue-600 shadow-cyan-500/20'
+                    }`}
                   />
                 ) : (
                   <span className="absolute inset-0 rounded-full border border-white/[0.08] bg-white/[0.04]" />
@@ -478,7 +483,11 @@ export default function InquiriesPage({ onRequireAuth }: InquiriesPageProps) {
                 {showBadge && (
                   <span
                     className={`relative z-10 rounded-full px-1.5 py-0.5 text-[10px] font-bold tabular-nums ${
-                      active ? 'bg-slate-950/20 text-slate-950' : 'bg-cyan-500/20 text-cyan-300'
+                      active
+                        ? 'bg-slate-950/20 text-slate-950'
+                        : isPerformer
+                          ? 'bg-amber-500/20 text-amber-300'
+                          : 'bg-cyan-500/20 text-cyan-300'
                     }`}
                   >
                     {pendingCount}
@@ -499,11 +508,15 @@ export default function InquiriesPage({ onRequireAuth }: InquiriesPageProps) {
 
         {loading ? (
           <div className="flex justify-center py-16">
-            <Loader2 className="h-8 w-8 animate-spin text-cyan-400" />
+            <Loader2
+              className={`h-8 w-8 animate-spin ${isPerformer ? 'text-amber-400' : 'text-cyan-400'}`}
+            />
           </div>
         ) : filteredBookings.length === 0 ? (
           <div className="flex flex-col items-center gap-2 rounded-2xl border border-white/[0.08] bg-[#0F141F]/90 px-6 py-14 text-center shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] backdrop-blur-xl">
-            <Inbox className="h-10 w-10 text-cyan-400/50" />
+            <Inbox
+              className={`h-10 w-10 ${isPerformer ? 'text-amber-400/50' : 'text-cyan-400/50'}`}
+            />
             <p className="text-sm font-medium text-white/80">
               {filter === 'all'
                 ? role === 'performer'
@@ -552,7 +565,9 @@ export default function InquiriesPage({ onRequireAuth }: InquiriesPageProps) {
             return (
               <article
                 key={booking.id}
-                className="space-y-3 rounded-2xl border border-white/[0.08] bg-[#0F141F]/90 p-4 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] backdrop-blur-xl transition-colors hover:border-cyan-500/30"
+                className={`space-y-3 rounded-2xl border border-white/[0.08] bg-[#0F141F]/90 p-4 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] backdrop-blur-xl transition-colors ${
+                  isPerformer ? 'hover:border-amber-500/30' : 'hover:border-cyan-500/30'
+                }`}
               >
                 {/* Gornji red: naslov + status badge */}
                 <div className="flex items-start justify-between gap-2">
@@ -560,9 +575,9 @@ export default function InquiriesPage({ onRequireAuth }: InquiriesPageProps) {
                     {role === 'performer' ? (
                       <h2 className="flex items-center gap-1.5 truncate text-base font-bold">
                         {counterpart?.role === 'client' ? (
-                          <PartyPopper className="h-4 w-4 shrink-0 text-cyan-400" />
+                          <PartyPopper className="h-4 w-4 shrink-0 text-amber-400" />
                         ) : (
-                          <Building2 className="h-4 w-4 shrink-0 text-cyan-400" />
+                          <Building2 className="h-4 w-4 shrink-0 text-amber-400" />
                         )}
                         <span className="truncate">{booking.venue_name_snapshot}</span>
                       </h2>
@@ -580,7 +595,9 @@ export default function InquiriesPage({ onRequireAuth }: InquiriesPageProps) {
                     )}
 
                     <p className="mt-0.5 flex items-center gap-1 text-xs text-white/60">
-                      <MapPin className="h-3.5 w-3.5 shrink-0 text-cyan-400/80" />
+                      <MapPin
+                        className={`h-3.5 w-3.5 shrink-0 ${isPerformer ? 'text-amber-400/80' : 'text-cyan-400/80'}`}
+                      />
                       {booking.location_city}
                       {role === 'performer' && counterpart?.role === 'client' && counterpart.full_name && (
                         <> · {counterpart.full_name}</>
@@ -599,7 +616,9 @@ export default function InquiriesPage({ onRequireAuth }: InquiriesPageProps) {
                 {/* Detalji: datum, satnica, honorar */}
                 <div className="flex flex-wrap gap-2 text-xs tabular-nums">
                   <span className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-white/[0.04] px-2.5 py-1 text-white/85">
-                    <CalendarDays className="h-3.5 w-3.5 text-cyan-400" />
+                    <CalendarDays
+                      className={`h-3.5 w-3.5 ${isPerformer ? 'text-amber-400' : 'text-cyan-400'}`}
+                    />
                     {dateLabel}
                   </span>
                   {timeShort && (
@@ -609,8 +628,16 @@ export default function InquiriesPage({ onRequireAuth }: InquiriesPageProps) {
                     </span>
                   )}
                   {booking.offered_price != null && (
-                    <span className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-2.5 py-1 font-semibold text-cyan-300">
-                      <Banknote className="h-3.5 w-3.5 text-cyan-400" />
+                    <span
+                      className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-semibold ${
+                        isPerformer
+                          ? 'border-amber-500/40 bg-amber-500/10 text-amber-300'
+                          : 'border-cyan-500/40 bg-cyan-500/10 text-cyan-300'
+                      }`}
+                    >
+                      <Banknote
+                        className={`h-3.5 w-3.5 ${isPerformer ? 'text-amber-400' : 'text-cyan-400'}`}
+                      />
                       {booking.offered_price} €
                     </span>
                   )}

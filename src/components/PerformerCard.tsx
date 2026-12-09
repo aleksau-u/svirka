@@ -101,8 +101,8 @@ export default function PerformerCard({
           <div className="absolute left-3 right-14 top-3 flex flex-wrap items-start justify-between gap-2">
             <div className="flex flex-wrap items-center gap-1.5">
               {performer.isDemo && (
-                <span className="rounded-full border border-white/[0.12] bg-[#070A10]/65 px-2.5 py-1 text-[11px] font-medium text-white/80 backdrop-blur-md">
-                  Demo profil
+                <span className="rounded-full border border-amber-500/30 bg-[#070A10]/70 px-2.5 py-1 text-[11px] font-medium text-amber-200/90 backdrop-blur-md">
+                  Demo primjer
                 </span>
               )}
               {distanceKm != null && distanceKm > 0 && (
@@ -114,7 +114,7 @@ export default function PerformerCard({
             </div>
             {status !== undefined && (
               <div className="inline-flex items-center gap-1.5">
-                <span className="inline-flex h-6 items-center justify-center rounded-full border border-cyan-500/35 bg-[#070A10]/70 px-2 backdrop-blur-md">
+                <span className="inline-flex h-6 items-center justify-center rounded-full border border-amber-500/35 bg-[#070A10]/70 px-2 backdrop-blur-md">
                   <AudioEqualizer size="sm" />
                 </span>
                 <StatusBadge status={status} />
@@ -134,8 +134,8 @@ export default function PerformerCard({
                     <span className="truncate">{performer.city}</span>
                   </span>
                   {performer.averageRating != null && performer.reviewCount > 0 && (
-                    <span className="inline-flex shrink-0 items-center gap-0.5 text-xs font-semibold text-cyan-300 tabular-nums">
-                      <Star className="h-3 w-3 fill-cyan-400 text-cyan-400" />
+                    <span className="inline-flex shrink-0 items-center gap-0.5 text-xs font-semibold text-amber-300 tabular-nums">
+                      <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
                       {performer.averageRating.toFixed(1)}
                       <span className="text-white/45">({performer.reviewCount})</span>
                     </span>
@@ -143,7 +143,7 @@ export default function PerformerCard({
                 </p>
               </div>
               {performer.lineupType && (
-                <span className="shrink-0 rounded-lg bg-gradient-to-r from-cyan-400 to-blue-600 px-2.5 py-1 text-xs font-semibold text-slate-950 shadow-lg shadow-cyan-500/20">
+                <span className="shrink-0 rounded-lg bg-gradient-to-r from-amber-400 to-orange-500 px-2.5 py-1 text-xs font-semibold text-slate-950 shadow-lg shadow-amber-500/20">
                   {LINEUP_LABELS[performer.lineupType]}
                 </span>
               )}

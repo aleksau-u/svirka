@@ -23,7 +23,7 @@ export default function AudioEqualizer({ className = '', size = 'sm' }: AudioEqu
       {BARS.map((bar, idx) => (
         <motion.span
           key={idx}
-          className={`${barWidthClass} h-full origin-bottom rounded-full bg-gradient-to-t from-blue-500 to-cyan-300 shadow-[0_0_6px_rgba(34,211,238,0.55)]`}
+          className={`${barWidthClass} h-full origin-bottom rounded-full bg-gradient-to-t from-orange-500 to-amber-300 shadow-[0_0_6px_rgba(251,191,36,0.55)]`}
           animate={{ scaleY: bar.keyframes }}
           transition={{
             duration: bar.duration,
