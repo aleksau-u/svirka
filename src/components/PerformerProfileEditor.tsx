@@ -18,7 +18,13 @@ import {
   Zap,
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
+import RegionalPhoneInput from './RegionalPhoneInput'
 import { formatDateShortWithWeekday, todayISO } from '../lib/dates'
+import {
+  normalizeRegionalPhone,
+  splitRegionalPhone,
+  type RegionalCountryCode,
+} from '../lib/messaging'
 import { supabase } from '../lib/supabase'
 import {
   LINEUP_LABELS,
@@ -69,14 +75,22 @@ const INPUT_CLASS =
 
 interface PerformerProfileEditorProps {
   profile: Profile
+  isCuratedProfile?: boolean
+  onSaved?: () => void
 }
 
-export default function PerformerProfileEditor({ profile }: PerformerProfileEditorProps) {
+export default function PerformerProfileEditor({
+  profile,
+  isCuratedProfile = false,
+  onSaved,
+}: PerformerProfileEditorProps) {
   const { refreshProfile } = useAuth()
 
+  const initialPhone = splitRegionalPhone(profile.phone_whatsapp)
   const [fullName, setFullName] = useState(profile.full_name)
   const [city, setCity] = useState(profile.city)
-  const [phone, setPhone] = useState(profile.phone_whatsapp ?? '')
+  const [phoneCountry, setPhoneCountry] = useState<RegionalCountryCode>(initialPhone.countryCode)
+  const [phoneLocal, setPhoneLocal] = useState(initialPhone.localNumber)
 
   const [bio, setBio] = useState('')
   const [repertoire, setRepertoire] = useState('')
@@ -234,12 +248,19 @@ export default function PerformerProfileEditor({ profile }: PerformerProfileEdit
 
     setSaving(true)
 
+    const normalizedPhone = normalizeRegionalPhone(phoneCountry, phoneLocal)
+    if (phoneLocal.trim() && !normalizedPhone) {
+      setError('Unesi ispravan broj telefona (najmanje 6 cifara bez pozivnog broja).')
+      setSaving(false)
+      return
+    }
+
     const { error: profileError } = await supabase
       .from('profiles')
       .update({
         full_name: trimmedName,
         city: trimmedCity,
-        phone_whatsapp: phone.trim() || null,
+        phone_whatsapp: normalizedPhone,
         last_active_at: new Date().toISOString(),
       })
       .eq('id', profile.id)
@@ -280,7 +301,12 @@ export default function PerformerProfileEditor({ profile }: PerformerProfileEdit
       return
     }
 
-    await refreshProfile()
+    if (isCuratedProfile) {
+      onSaved?.()
+    } else {
+      await refreshProfile()
+      onSaved?.()
+    }
     setInstagram(cleanInstagram ?? '')
     setSavedMessage('Profil je uspješno sačuvan i vidljiv na Istraži ekranu.')
     setSaving(false)
@@ -344,19 +370,20 @@ export default function PerformerProfileEditor({ profile }: PerformerProfileEdit
         </datalist>
       </label>
 
-      <label className="block">
-        <span className="mb-1 block text-xs text-white/60">WhatsApp / Viber broj</span>
-        <input
-          type="tel"
-          value={phone}
-          onChange={(e) => {
-            setPhone(e.target.value)
-            setSavedMessage(null)
-          }}
-          placeholder="+382 67 123 456"
-          className={`${INPUT_CLASS} tabular-nums`}
-        />
-      </label>
+      <RegionalPhoneInput
+        id={`performer-phone-${profile.id}`}
+        countryCode={phoneCountry}
+        localNumber={phoneLocal}
+        onCountryCodeChange={(code) => {
+          setPhoneCountry(code)
+          setSavedMessage(null)
+        }}
+        onLocalNumberChange={(val) => {
+          setPhoneLocal(val)
+          setSavedMessage(null)
+        }}
+        accent="amber"
+      />
 
       {/* Postava */}
       <div>

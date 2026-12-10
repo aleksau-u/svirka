@@ -18,10 +18,13 @@ import {
   Loader2,
   MapPin,
   Maximize2,
+  MessageCircle,
   Music2,
   Package,
+  Phone,
   SearchX,
   Share2,
+  ShieldCheck,
   Sliders,
   Sparkles,
   Speaker,
@@ -36,9 +39,16 @@ import AudioEqualizer from '../components/AudioEqualizer'
 import CoverMedia from '../components/CoverMedia'
 import AvailabilityCalendar from '../components/AvailabilityCalendar'
 import BookingBottomSheet from '../components/BookingBottomSheet'
+import ClaimProfileModal from '../components/ClaimProfileModal'
 import { useAuth } from '../context/AuthContext'
 import { useFavorites } from '../hooks/useFavorites'
 import { formatDateLong, formatDateShortWithWeekday, todayISO } from '../lib/dates'
+import {
+  buildDirectProfileInquiryMessage,
+  buildViberUrl,
+  buildWhatsAppUrl,
+  formatDisplayPhone,
+} from '../lib/messaging'
 import { generateAvailabilityStory, type GeneratedStory } from '../lib/storyGenerator'
 import { navigate } from '../lib/router'
 import {
@@ -110,6 +120,7 @@ export default function PerformerProfilePage({
   const [selectedDate, setSelectedDate] = useState<string | null>(pendingDate)
   const [selectedPackage, setSelectedPackage] = useState<PerformancePackage | null>(null)
   const [showBookingSheet, setShowBookingSheet] = useState<boolean>(Boolean(pendingDate))
+  const [showClaimModal, setShowClaimModal] = useState(false)
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
   const [toastMessage, setToastMessage] = useState<string | null>(null)
   const [highlightCalendar, setHighlightCalendar] = useState(false)
@@ -381,9 +392,28 @@ export default function PerformerProfilePage({
   }
 
   const instagramHandle = performer.instagram?.replace(/^@/, '').trim()
+  const directWhatsAppUrl = !performer.isDemo
+    ? buildWhatsAppUrl(performer.phoneWhatsapp, buildDirectProfileInquiryMessage())
+    : null
+  const directViberUrl = !performer.isDemo ? buildViberUrl(performer.phoneWhatsapp) : null
+  const formattedPhone = !performer.isDemo ? formatDisplayPhone(performer.phoneWhatsapp) : null
+  const isOwner = Boolean(user && user.id === performer.id)
   const riderItems = TECHNICAL_RIDER_OPTIONS.filter((opt) =>
     performer.technicalRider.includes(opt.key),
   )
+
+  function handleDirectViberClick() {
+    if (!directViberUrl) return
+    if (formattedPhone && typeof navigator !== 'undefined' && navigator.clipboard) {
+      void navigator.clipboard.writeText(formattedPhone).catch(() => {})
+    }
+    setToastMessage(
+      formattedPhone
+        ? `Otvaramo Viber... Broj ${formattedPhone} je kopiran u clipboard ako si na računaru bez Viber aplikacije.`
+        : 'Otvaramo Viber chat...',
+    )
+    window.location.href = directViberUrl
+  }
   const today = todayISO()
   const upcomingPublicGigs = performer.publicGigs
     .filter((gig) => gig.date >= today)
@@ -429,6 +459,11 @@ export default function PerformerProfilePage({
               Demo primjer
             </span>
           )}
+          {!performer.isDemo && !performer.isClaimed && (
+            <span className="rounded-full border border-amber-500/35 bg-[#070A10]/75 px-2.5 py-1 text-[11px] font-medium text-amber-200 backdrop-blur-xl">
+              Katalog profil
+            </span>
+          )}
           <motion.button
             type="button"
             whileTap={{ scale: 0.9 }}
@@ -456,8 +491,8 @@ export default function PerformerProfilePage({
         <div className="pointer-events-none absolute inset-x-0 bottom-0 p-4">
           <div className="flex items-center gap-2.5">
             <h1 className="text-3xl font-bold leading-tight text-white">{performer.fullName}</h1>
-            <span className="inline-flex h-7 items-center justify-center rounded-full border border-amber-500/40 bg-[#0F141F]/80 px-2.5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] backdrop-blur-md">
-              <AudioEqualizer size="md" />
+            <span className="inline-flex h-7 items-center justify-center rounded-full border border-sky-500/30 bg-sky-500/15 px-2.5 text-sky-400 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] backdrop-blur-md">
+              <AudioEqualizer size="md" tone="cyan" />
             </span>
           </div>
           <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-white/75">
@@ -538,6 +573,45 @@ export default function PerformerProfilePage({
             </p>
           </div>
         </div>
+
+        {/* Direktan kontakt preko WhatsApp i Viber dugmadi */}
+        {(directWhatsAppUrl || directViberUrl) && (
+          <section className="rounded-2xl border border-white/[0.08] bg-[#0F141F]/90 p-3.5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] backdrop-blur-xl">
+            <div className="mb-2.5 flex items-center justify-between gap-2">
+              <p className="text-xs font-semibold text-white/80">
+                Direktan kontakt bez posrednika
+              </p>
+              {formattedPhone && (
+                <span className="text-[11px] text-white/45 tabular-nums">{formattedPhone}</span>
+              )}
+            </div>
+            <div className="grid grid-cols-2 gap-2.5">
+              {directWhatsAppUrl && (
+                <motion.a
+                  href={directWhatsAppUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileTap={{ scale: 0.98 }}
+                  className="flex items-center justify-center gap-2 rounded-xl border border-[#25D366]/40 bg-[#25D366]/15 py-2.5 text-sm font-semibold text-[#4ADE80] transition hover:bg-[#25D366]/25"
+                >
+                  <MessageCircle className="h-4 w-4 shrink-0" />
+                  WhatsApp
+                </motion.a>
+              )}
+              {directViberUrl && (
+                <motion.button
+                  type="button"
+                  whileTap={{ scale: 0.98 }}
+                  onClick={handleDirectViberClick}
+                  className="flex items-center justify-center gap-2 rounded-xl border border-[#7360F2]/45 bg-[#7360F2]/20 py-2.5 text-sm font-semibold text-[#C4B5FD] transition hover:bg-[#7360F2]/30"
+                >
+                  <Phone className="h-4 w-4 shrink-0" />
+                  Viber
+                </motion.button>
+              )}
+            </div>
+          </section>
+        )}
 
         {/* Bio */}
         <section className="rounded-2xl border border-white/[0.08] bg-[#0F141F]/90 p-4 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] backdrop-blur-xl">
@@ -814,6 +888,33 @@ export default function PerformerProfilePage({
             <span>Story sa terminima</span>
           </motion.button>
         </section>
+
+        {/* Diskretan baner za preuzimanje profila (Claim Profile) */}
+        {!performer.isDemo && !isOwner && (
+          <section className="flex flex-col gap-3 rounded-2xl border border-white/[0.08] bg-[#0F141F]/75 p-4 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] backdrop-blur-xl sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-start gap-2.5">
+              <ShieldCheck className="mt-0.5 h-4.5 w-4.5 shrink-0 text-amber-400/90" />
+              <div className="min-w-0">
+                {!performer.isClaimed && (
+                  <span className="mb-1 inline-block rounded-full border border-amber-500/35 bg-amber-500/10 px-2 py-0.5 text-[10px] font-semibold text-amber-300">
+                    Nepreuzet profil iz kataloga
+                  </span>
+                )}
+                <p className="text-xs leading-relaxed text-white/70">
+                  Ovo je vaš bend ili profil? Preuzmite kontrolu nad terminima i cijenom.
+                </p>
+              </div>
+            </div>
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.97 }}
+              onClick={() => setShowClaimModal(true)}
+              className="shrink-0 self-start rounded-xl border border-amber-500/40 bg-amber-500/12 px-3.5 py-2 text-xs font-semibold text-amber-300 transition hover:border-amber-400/65 hover:bg-amber-500/20 sm:self-auto"
+            >
+              Preuzmi profil
+            </motion.button>
+          </section>
+        )}
       </div>
 
       {/* Fiksni CTA ili informativni Demo baner */}
@@ -848,6 +949,16 @@ export default function PerformerProfilePage({
           </motion.button>
         )}
       </div>
+
+      <AnimatePresence>
+        {showClaimModal && (
+          <ClaimProfileModal
+            performerId={performer.id}
+            performerName={performer.fullName}
+            onClose={() => setShowClaimModal(false)}
+          />
+        )}
+      </AnimatePresence>
 
       <AnimatePresence>
         {showBookingSheet && selectedDate && (

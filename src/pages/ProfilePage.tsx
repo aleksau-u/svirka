@@ -23,6 +23,7 @@ import { navigate, performerPath } from '../lib/router'
 import PerformerCalendarManager from '../components/PerformerCalendarManager'
 import PerformerProfileEditor from '../components/PerformerProfileEditor'
 import PerformerMediaUploader from '../components/PerformerMediaUploader'
+import CuratedCatalogSection from '../components/CuratedCatalogSection'
 import type { Profile } from '../types/database'
 
 type DashboardTab = 'calendar' | 'profile' | 'media'
@@ -318,11 +319,14 @@ export function ProfilePage({ onSignInClick }: { onSignInClick: () => void }) {
       </h1>
 
       {user && profile ? (
-        profile.role === 'performer' ? (
-          <PerformerDashboard profile={profile} email={user.email} onSignOut={signOut} />
-        ) : (
-          <VenueProfileView profile={profile} email={user.email} onSignOut={signOut} />
-        )
+        <div className="space-y-5">
+          {profile.role === 'performer' ? (
+            <PerformerDashboard profile={profile} email={user.email} onSignOut={signOut} />
+          ) : (
+            <VenueProfileView profile={profile} email={user.email} onSignOut={signOut} />
+          )}
+          <CuratedCatalogSection curatorUserId={user.id} />
+        </div>
       ) : (
         <div className="space-y-3 rounded-2xl border border-white/[0.08] bg-[#0F141F]/90 p-5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] backdrop-blur-xl">
           <p className="text-lg font-semibold">Gost</p>

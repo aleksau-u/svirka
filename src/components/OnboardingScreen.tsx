@@ -2,6 +2,8 @@ import { useState, type FormEvent } from 'react'
 import { motion } from 'motion/react'
 import { Building2, Loader2, Mic2, PartyPopper } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
+import RegionalPhoneInput from './RegionalPhoneInput'
+import { normalizeRegionalPhone, type RegionalCountryCode } from '../lib/messaging'
 import { supabase } from '../lib/supabase'
 import type { UserRole } from '../types/database'
 
@@ -40,7 +42,8 @@ export default function OnboardingScreen() {
     return typeof name === 'string' ? name : ''
   })
   const [city, setCity] = useState('')
-  const [phone, setPhone] = useState('')
+  const [phoneCountry, setPhoneCountry] = useState<RegionalCountryCode>('387')
+  const [phoneLocal, setPhoneLocal] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -63,12 +66,19 @@ export default function OnboardingScreen() {
           ? meta.picture
           : null
 
+    const normalizedPhone = normalizeRegionalPhone(phoneCountry, phoneLocal)
+    if (phoneLocal.trim() && !normalizedPhone) {
+      setError('Unesi ispravan broj telefona (najmanje 6 cifara) ili ostavi prazno.')
+      setSubmitting(false)
+      return
+    }
+
     const { error: profileError } = await supabase.from('profiles').upsert({
       id: user.id,
       role,
       full_name: fullName.trim(),
       city: city.trim(),
-      phone_whatsapp: phone.trim() || null,
+      phone_whatsapp: normalizedPhone,
       ...(oauthAvatar ? { avatar_url: oauthAvatar } : {}),
     })
     if (profileError) {
@@ -147,13 +157,14 @@ export default function OnboardingScreen() {
         </div>
 
         <Field label={nameLabel} value={fullName} onChange={setFullName} required placeholder={namePlaceholder} />
-        <Field label="Grad" value={city} onChange={setCity} required placeholder="npr. Beograd" />
-        <Field
-          label="WhatsApp / Viber broj"
-          value={phone}
-          onChange={setPhone}
-          type="tel"
-          placeholder="+381 60 123 4567"
+        <Field label="Grad" value={city} onChange={setCity} required placeholder="npr. Sarajevo" />
+        <RegionalPhoneInput
+          id="onboarding-phone"
+          countryCode={phoneCountry}
+          localNumber={phoneLocal}
+          onCountryCodeChange={setPhoneCountry}
+          onLocalNumberChange={setPhoneLocal}
+          accent={role === 'performer' ? 'amber' : 'cyan'}
         />
 
         {error && (

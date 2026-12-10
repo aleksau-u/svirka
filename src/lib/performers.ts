@@ -54,10 +54,12 @@ export interface PerformerView {
   packages: PerformancePackage[]
   averageRating: number | null
   reviewCount: number
+  isClaimed: boolean
+  createdBy: string | null
   isDemo: boolean
 }
 
-export const MIN_REAL_PERFORMERS = 3
+export const MIN_REAL_PERFORMERS = 1
 
 export const LINEUP_LABELS: Record<LineupType, string> = {
   solo: 'Solo',
@@ -139,6 +141,8 @@ function toView(
     packages: Array.isArray(details?.packages) ? details.packages : [],
     averageRating,
     reviewCount,
+    isClaimed: profile.is_claimed ?? true,
+    createdBy: profile.created_by ?? null,
     isDemo: false,
   }
 }
@@ -169,9 +173,21 @@ export async function fetchRealPerformers(): Promise<PerformerView[]> {
   return profiles.map((p) => toView(p, byId.get(p.id), statsById.get(p.id)))
 }
 
-/** Dopuni prave izvođače demo profilima ako ih je manje od 3 */
+/** Učitava nepreuzete (kurirane) katalog profile koje je kreirao zadati korisnik */
+export async function fetchCuratedPerformers(curatorId: string): Promise<Profile[]> {
+  const { data, error } = await supabase
+    .from('profiles')
+    .select('*')
+    .eq('created_by', curatorId)
+    .eq('role', 'performer')
+    .order('created_at', { ascending: false })
+  if (error) throw new Error(error.message)
+  return data ?? []
+}
+
+/** Prikaži demo profile isključivo ako u bazi nema nijednog pravog profila izvođača */
 export function withDemoFallback(real: PerformerView[]): PerformerView[] {
-  return real.length < MIN_REAL_PERFORMERS ? [...real, ...MOCK_PERFORMERS] : real
+  return real.length < MIN_REAL_PERFORMERS ? MOCK_PERFORMERS : real
 }
 
 export async function fetchPerformerById(id: string): Promise<PerformerView | null> {

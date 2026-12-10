@@ -14,8 +14,13 @@ export type ParsedPromoVideo =
       kind: 'direct'
       url: string
     }
+  | {
+      kind: 'audio'
+      url: string
+    }
 
 const DIRECT_VIDEO_RE = /\.(mp4|webm|mov|m4v|ogv)(\?|#|$)/i
+const DIRECT_AUDIO_RE = /\.(mp3|wav|m4a|aac|ogg|flac)(\?|#|$)/i
 const YOUTUBE_ID_RE = /^[A-Za-z0-9_-]{6,15}$/
 
 export function normalizeExternalUrl(raw: string): string {
@@ -71,6 +76,10 @@ export function isDirectVideoUrl(rawUrl: string | null | undefined): rawUrl is s
   return !!rawUrl && DIRECT_VIDEO_RE.test(rawUrl)
 }
 
+export function isDirectAudioUrl(rawUrl: string | null | undefined): rawUrl is string {
+  return !!rawUrl && DIRECT_AUDIO_RE.test(rawUrl)
+}
+
 export function parsePromoVideoUrl(rawUrl: string | null | undefined): ParsedPromoVideo | null {
   if (!rawUrl?.trim()) return null
   const trimmed = rawUrl.trim()
@@ -96,6 +105,13 @@ export function parsePromoVideoUrl(rawUrl: string | null | undefined): ParsedPro
   if (isDirectVideoUrl(trimmed)) {
     return {
       kind: 'direct',
+      url: trimmed,
+    }
+  }
+
+  if (isDirectAudioUrl(trimmed)) {
+    return {
+      kind: 'audio',
       url: trimmed,
     }
   }

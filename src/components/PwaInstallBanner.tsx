@@ -15,7 +15,7 @@ export default function PwaInstallBanner() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
           transition={{ duration: 0.22 }}
-          className="px-4 pt-3 md:px-0"
+          className="px-4 pt-2.5 md:hidden"
         >
           <div className="flex items-center justify-between gap-3 rounded-2xl border border-cyan-500/35 bg-[#0F141F]/95 px-3.5 py-2.5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] backdrop-blur-xl">
             <div className="flex min-w-0 items-center gap-2.5">

@@ -428,7 +428,7 @@ export default function DiscoveryPage({
   return (
     <div>
       {/* 1. Plutajući segmentirani prekidač uloga na vrhu početne stranice */}
-      <div className="px-4 pb-1 pt-3 md:px-0 md:pt-5">
+      <div className="px-4 pb-0.5 pt-2 md:px-0 md:pt-2.5">
         <div
           role="tablist"
           aria-label="Izbor prikaza"
@@ -447,7 +447,7 @@ export default function DiscoveryPage({
                   setHomeRole(id)
                   setIsHeaderVisible(true)
                 }}
-                className={`relative flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs font-semibold transition-colors sm:text-sm ${
+                className={`relative flex items-center justify-center gap-2 rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors sm:text-sm ${
                   active ? 'text-slate-950' : 'text-white/65 hover:text-white'
                 }`}
               >
@@ -481,18 +481,18 @@ export default function DiscoveryPage({
             transition={{ duration: 0.22, ease: 'easeOut' }}
           >
             {/* 2. Kompaktni Hero baner za organizatore */}
-            <div className="px-4 pb-1 pt-3 md:px-0 md:pt-4">
-              <section className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-br from-[#0F141F] via-[#0B111E] to-[#070A10] p-4 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] sm:p-5">
+            <div className="px-4 pb-0.5 pt-2 md:px-0 md:pt-2.5">
+              <section className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-br from-[#0F141F] via-[#0B111E] to-[#070A10] px-4 py-2.5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] sm:px-5 sm:py-3">
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-cyan-500/12 blur-3xl"
                 />
-                <div className="relative flex flex-col gap-3.5 sm:flex-row sm:items-end sm:justify-between">
-                  <div className="space-y-1">
-                    <h1 className="text-lg font-bold leading-snug tracking-tight text-white sm:text-xl">
+                <div className="relative flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="space-y-0.5">
+                    <h1 className="text-base font-bold leading-snug tracking-tight text-white sm:text-lg">
                       Pronađi savršen bend, pjevača ili DJ-a
                     </h1>
-                    <p className="max-w-xl text-xs leading-relaxed text-white/65 sm:text-sm">
+                    <p className="max-w-xl text-xs leading-snug text-white/65">
                       Provjeri slobodne termine, poslušaj nastupe i pošalji direktan upit bez
                       provizije.
                     </p>
@@ -502,7 +502,7 @@ export default function DiscoveryPage({
                     type="button"
                     whileTap={{ scale: 0.97 }}
                     onClick={() => openSosModal({ showForm: true, listingType: 'tender' })}
-                    className="inline-flex shrink-0 items-center justify-center gap-1.5 self-start rounded-xl border border-cyan-500/40 bg-cyan-500/10 px-3.5 py-2 text-xs font-semibold text-cyan-300 transition hover:border-cyan-400/65 hover:bg-cyan-500/20 sm:self-auto"
+                    className="inline-flex shrink-0 items-center justify-center gap-1.5 self-start rounded-xl border border-cyan-500/40 bg-cyan-500/10 px-3 py-1.5 text-xs font-semibold text-cyan-300 transition hover:border-cyan-400/65 hover:bg-cyan-500/20 sm:self-auto"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>Objavi oglas da tražiš izvođača</span>
@@ -513,12 +513,12 @@ export default function DiscoveryPage({
 
             {/* Kompaktni 2-redni sticky filter header */}
             <header
-              className={`sticky top-0 z-30 border-b border-white/[0.08] bg-[#070A10]/80 px-4 pb-2.5 pt-3 backdrop-blur-xl transition-transform duration-300 ease-out md:top-16 md:px-0 md:pt-3.5 ${
+              className={`sticky top-0 z-30 border-b border-white/[0.08] bg-[#070A10]/80 px-4 pb-2 pt-2 backdrop-blur-xl transition-transform duration-300 ease-out md:top-16 md:px-0 md:pt-2 ${
                 isHeaderVisible ? 'translate-y-0' : '-translate-y-full pointer-events-none'
               }`}
             >
               {/* 1. red: Jedinstveni search bar sa integrisanim dugmetom Filteri */}
-              <div className="flex h-11 items-center gap-2 rounded-2xl border border-white/[0.08] bg-white/[0.04] pl-3.5 pr-1.5 transition focus-within:border-cyan-500/50 focus-within:ring-2 focus-within:ring-cyan-500/20">
+              <div className="flex h-10 items-center gap-2 rounded-2xl border border-white/[0.08] bg-white/[0.04] pl-3.5 pr-1.5 transition focus-within:border-cyan-500/50 focus-within:ring-2 focus-within:ring-cyan-500/20">
                 <Search className="h-4 w-4 shrink-0 text-white/45" />
                 <input
                   type="text"
@@ -569,7 +569,7 @@ export default function DiscoveryPage({
               </div>
 
               {/* 2. red: Jedna horizontalna traka — Grad, Datum i brze filter-pilule sa layoutId */}
-              <div className="no-scrollbar -mx-4 mt-2 flex items-center gap-2 overflow-x-auto px-4 py-1 md:mx-0 md:px-0">
+              <div className="no-scrollbar -mx-4 mt-1.5 flex items-center gap-2 overflow-x-auto px-4 py-0.5 md:mx-0 md:px-0">
                 <motion.button
                   type="button"
                   whileTap={{ scale: 0.97 }}
@@ -643,7 +643,7 @@ export default function DiscoveryPage({
               </div>
             </header>
 
-            <div className="space-y-4 p-4 pb-24 md:px-0 md:py-5 md:pb-20">
+            <div className="space-y-4 px-4 pb-24 pt-3 md:px-0 md:pb-20 md:pt-3">
               {loadError && (
                 <p className="rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-3 py-2 text-xs text-cyan-300">
                   {loadError}

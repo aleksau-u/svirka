@@ -70,6 +70,8 @@ export const MOCK_PERFORMERS: PerformerView[] = [
     ],
     averageRating: 4.9,
     reviewCount: 2,
+    isClaimed: true,
+    createdBy: null,
     isDemo: true,
   },
   {
@@ -128,6 +130,8 @@ export const MOCK_PERFORMERS: PerformerView[] = [
     ],
     averageRating: 5.0,
     reviewCount: 2,
+    isClaimed: true,
+    createdBy: null,
     isDemo: true,
   },
   {
@@ -186,6 +190,8 @@ export const MOCK_PERFORMERS: PerformerView[] = [
     ],
     averageRating: 4.8,
     reviewCount: 2,
+    isClaimed: true,
+    createdBy: null,
     isDemo: true,
   },
   {
@@ -243,6 +249,8 @@ export const MOCK_PERFORMERS: PerformerView[] = [
     ],
     averageRating: 4.9,
     reviewCount: 1,
+    isClaimed: true,
+    createdBy: null,
     isDemo: true,
   },
 ]

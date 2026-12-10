@@ -11,6 +11,7 @@ export type TechnicalRiderKey =
 export type CalendarBlockStatus = 'booked' | 'pending'
 export type BookingStatus = 'pending' | 'accepted' | 'declined' | 'cancelled'
 export type GigListingType = 'sos' | 'tender'
+export type ClaimRequestStatus = 'pending' | 'approved' | 'rejected'
 
 export type PublicGig = {
   id: string
@@ -35,6 +36,8 @@ export type Profile = {
   phone_whatsapp: string | null
   avatar_url: string | null
   is_pro: boolean
+  is_claimed: boolean
+  created_by: string | null
   last_active_at: string | null
   created_at: string
 }
@@ -105,6 +108,18 @@ export type Review = {
   created_at: string
 }
 
+export type ClaimRequest = {
+  id: string
+  performer_id: string
+  performer_name_snapshot: string
+  contact_instagram_or_phone: string
+  contact_email: string | null
+  note: string | null
+  requester_user_id: string | null
+  status: ClaimRequestStatus
+  created_at: string
+}
+
 type Table<Row, Required extends keyof Row = never> = {
   Row: Row
   Insert: Pick<Row, Required> & Partial<Omit<Row, Required>>
@@ -115,12 +130,16 @@ type Table<Row, Required extends keyof Row = never> = {
 export interface Database {
   public: {
     Tables: {
-      profiles: Table<Profile, 'id' | 'role' | 'full_name' | 'city'>
+      profiles: Table<Profile, 'role' | 'full_name' | 'city'>
       performer_details: Table<PerformerDetails, 'performer_id'>
       calendar_blocks: Table<CalendarBlock, 'performer_id' | 'event_date' | 'status'>
       bookings: Table<Booking, 'venue_id' | 'performer_id' | 'event_date' | 'location_city' | 'venue_name_snapshot'>
       emergency_gigs: Table<EmergencyGig, 'venue_id' | 'city' | 'event_date'>
       reviews: Table<Review, 'booking_id' | 'performer_id' | 'venue_id' | 'rating'>
+      claim_requests: Table<
+        ClaimRequest,
+        'performer_id' | 'performer_name_snapshot' | 'contact_instagram_or_phone'
+      >
     }
     Views: { [_ in never]: never }
     Functions: {

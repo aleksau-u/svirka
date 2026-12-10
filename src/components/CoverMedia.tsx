@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ExternalLink, Music2, Play } from 'lucide-react'
+import { ExternalLink, Music2 } from 'lucide-react'
 import { parsePromoVideoUrl } from '../lib/videoUtils'
 import type { PerformerView } from '../lib/performers'
 
@@ -54,7 +54,7 @@ export default function CoverMedia({ performer, variant }: CoverMediaProps) {
       )
     }
 
-    // Card: YouTube thumbnail + Play ikonica
+    // Card: YouTube thumbnail (interaktivno Play dugme renderuje PerformerCard)
     return (
       <div className={`absolute inset-0 overflow-hidden bg-gradient-to-br ${gradientFor(performer.id)}`}>
         {!imgFailed ? (
@@ -70,11 +70,6 @@ export default function CoverMedia({ performer, variant }: CoverMediaProps) {
             <Music2 className="h-16 w-16 text-cyan-400/25" />
           </div>
         )}
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div className="flex h-14 w-14 items-center justify-center rounded-full border border-white/25 bg-[#FF0000]/85 shadow-lg backdrop-blur-md">
-            <Play className="ml-0.5 h-6 w-6 fill-white text-white" />
-          </div>
-        </div>
       </div>
     )
   }
@@ -113,12 +108,9 @@ export default function CoverMedia({ performer, variant }: CoverMediaProps) {
             </div>
           </div>
         ) : (
-          <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2">
-            <div className="flex h-14 w-14 items-center justify-center rounded-full border border-cyan-300/35 bg-gradient-to-tr from-cyan-400 to-blue-600 shadow-lg shadow-cyan-500/25">
-              <Play className="ml-0.5 h-6 w-6 fill-slate-950 text-slate-950" />
-            </div>
-            <span className="rounded-full border border-white/15 bg-[#070A10]/65 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-md">
-              Pogledaj nastup na Instagramu
+          <div className="pointer-events-none absolute inset-x-0 top-14 flex justify-center">
+            <span className="rounded-full border border-white/15 bg-[#070A10]/65 px-2.5 py-0.5 text-[10px] font-semibold text-white/90 backdrop-blur-md">
+              Instagram Reels
             </span>
           </div>
         )}
@@ -156,21 +148,6 @@ export default function CoverMedia({ performer, variant }: CoverMediaProps) {
       {!showVideo && !showImage && (
         <div className="flex h-full w-full items-center justify-center">
           <Music2 className="h-16 w-16 text-cyan-400/25" />
-        </div>
-      )}
-
-      {variant === 'card' && (
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div className="flex h-14 w-14 items-center justify-center rounded-full border border-cyan-400/35 bg-[#070A10]/55 shadow-lg backdrop-blur-md">
-            <Play className="ml-0.5 h-6 w-6 fill-cyan-400 text-cyan-400" />
-          </div>
-        </div>
-      )}
-      {variant === 'hero' && !showVideo && (
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div className="flex h-14 w-14 items-center justify-center rounded-full border border-cyan-400/35 bg-[#070A10]/55 shadow-lg backdrop-blur-md">
-            <Play className="ml-0.5 h-6 w-6 fill-cyan-400 text-cyan-400" />
-          </div>
         </div>
       )}
     </div>

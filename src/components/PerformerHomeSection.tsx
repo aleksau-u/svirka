@@ -160,7 +160,7 @@ export default function PerformerHomeSection({
 
         <div className="relative space-y-4">
           <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/35 bg-amber-500/10 px-3 py-1 text-[11px] font-semibold text-amber-300">
-            <AudioEqualizer size="sm" />
+            <AudioEqualizer size="sm" tone="amber" />
             <span>Za bendove, pjevače i DJ-eve</span>
           </div>
 

@@ -1,10 +1,11 @@
 import { useState } from 'react'
-import { Compass, Heart, MapPin, Star, Volume2 } from 'lucide-react'
+import { Compass, Heart, MapPin, Play, Star, Volume2, X } from 'lucide-react'
 import { motion } from 'motion/react'
 import AudioEqualizer from './AudioEqualizer'
 import CoverMedia from './CoverMedia'
 import StatusBadge from './StatusBadge'
 import { LINEUP_LABELS, type PerformerView } from '../lib/performers'
+import { parsePromoVideoUrl } from '../lib/videoUtils'
 import type { CalendarBlockStatus } from '../types/database'
 
 interface PerformerCardProps {
@@ -73,6 +74,8 @@ export default function PerformerCard({
   onOpen,
 }: PerformerCardProps) {
   const [heartPulse, setHeartPulse] = useState(0)
+  const [playingInline, setPlayingInline] = useState(false)
+  const promoMedia = parsePromoVideoUrl(performer.coverVideoUrl)
 
   return (
     <motion.div
@@ -114,8 +117,8 @@ export default function PerformerCard({
             </div>
             {status !== undefined && (
               <div className="inline-flex items-center gap-1.5">
-                <span className="inline-flex h-6 items-center justify-center rounded-full border border-amber-500/35 bg-[#070A10]/70 px-2 backdrop-blur-md">
-                  <AudioEqualizer size="sm" />
+                <span className="inline-flex h-6 items-center justify-center rounded-full border border-sky-500/30 bg-sky-500/15 px-2 text-sky-400 backdrop-blur-md">
+                  <AudioEqualizer size="sm" tone="cyan" />
                 </span>
                 <StatusBadge status={status} />
               </div>
@@ -160,7 +163,7 @@ export default function PerformerCard({
                   </span>
                 ))}
                 {performer.hasOwnSound && (
-                  <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/15 px-2 py-0.5 text-[11px] font-medium text-emerald-400 backdrop-blur-md">
+                  <span className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[11px] font-medium text-slate-300 backdrop-blur-md">
                     <Volume2 className="h-3 w-3" />
                     Sopstveno ozvučenje
                   </span>
@@ -175,6 +178,73 @@ export default function PerformerCard({
           </div>
         </div>
       </button>
+
+      {promoMedia && !playingInline && (
+        <motion.button
+          type="button"
+          whileTap={{ scale: 0.92 }}
+          onClick={(e) => {
+            e.stopPropagation()
+            if (promoMedia.kind === 'instagram') {
+              window.open(promoMedia.url, '_blank', 'noopener,noreferrer')
+            } else {
+              setPlayingInline(true)
+            }
+          }}
+          aria-label={`Pusti snimak — ${performer.fullName}`}
+          className="absolute left-1/2 top-1/2 z-10 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-cyan-400/45 bg-[#070A10]/65 text-cyan-400 shadow-lg shadow-cyan-500/20 backdrop-blur-md transition hover:scale-105 hover:border-cyan-300/70 hover:bg-[#070A10]/80"
+        >
+          <Play className="ml-0.5 h-6 w-6 fill-cyan-400 text-cyan-400" />
+        </motion.button>
+      )}
+
+      {playingInline && promoMedia && (
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#070A10]/95 p-3 backdrop-blur-md"
+        >
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation()
+              setPlayingInline(false)
+            }}
+            aria-label="Zatvori player"
+            className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white transition hover:bg-white/20"
+          >
+            <X className="h-4 w-4" />
+          </button>
+
+          {promoMedia.kind === 'youtube' && (
+            <div className="aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-black shadow-2xl">
+              <iframe
+                src={`${promoMedia.embedUrl}&autoplay=1`}
+                title={`${performer.fullName} — video`}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                className="h-full w-full"
+              />
+            </div>
+          )}
+
+          {promoMedia.kind === 'direct' && (
+            <video
+              src={promoMedia.url}
+              controls
+              autoPlay
+              playsInline
+              className="max-h-full w-full rounded-xl border border-white/10 bg-black object-contain"
+            />
+          )}
+
+          {promoMedia.kind === 'audio' && (
+            <div className="w-full space-y-3 rounded-2xl border border-white/10 bg-[#0F141F]/90 p-4 text-center">
+              <p className="truncate text-sm font-semibold text-white">{performer.fullName}</p>
+              <audio src={promoMedia.url} controls autoPlay className="w-full" />
+            </div>
+          )}
+        </div>
+      )}
 
       {onToggleFavorite && (
         <motion.button
